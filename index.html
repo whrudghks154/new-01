@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>레드빈디자인 | 수원 브랜딩·편집·웹디자인 전문 디자인기획사</title>
+  <title>레드빈디자인 | 홈페이지 제작·상세페이지·브랜딩 디자인</title>
   <meta name="description" content="레드빈디자인은 수원을 기반으로 홈페이지 제작, 상세페이지 디자인, 브랜드 아이덴티티, 광고·마케팅 디자인을 제공하는 디자인 스튜디오입니다.">
   <meta name="author" content="레드빈디자인">
   <meta property="og:site_name" content="레드빈디자인">
-  <meta property="og:title" content="레드빈디자인 | 수원 브랜딩·편집·웹디자인 전문 디자인기획사">
+  <meta property="og:title" content="레드빈디자인 | 홈페이지 제작·상세페이지·브랜딩 디자인">
   <meta property="og:description" content="레드빈디자인은 수원을 기반으로 홈페이지 제작, 상세페이지 디자인, 브랜드 아이덴티티, 광고·마케팅 디자인을 제공하는 디자인 스튜디오입니다.">
   <meta property="og:url" content="https://redbeandesign.co.kr/">
   <meta property="og:type" content="website">
@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
 </head>
 <body>
 
@@ -62,14 +63,14 @@
         <div class="hero-circle"></div>
       </div>
       <div class="hero-visual" aria-hidden="true">
-        <img src="홈페이지 제작 이미지/메인 이미지.png" alt="" draggable="false">
+        <img src="assets/images/hero-main.png" alt="" draggable="false">
       </div>
       <div class="hero-inner">
         <div class="hero-meta">
           <span class="hero-tag">RED BEAN DESIGN STUDIO</span>
         </div>
         <h1 class="hero-title">
-          브랜드 디자인을<br>
+          <span class="sr-only">레드빈디자인 — </span>브랜드 디자인을<br>
           <em>한 흐름으로</em><br>
           설계합니다.
         </h1>
@@ -168,25 +169,57 @@
         </div>
         <!-- ══ 상품 카테고리 바로가기 ══ -->
         <div class="product-categories-wrap" id="product-categories">
-          <p class="product-categories-desc">필요한 디자인 서비스를 카테고리별로 빠르게 확인해보세요.</p>
-          <div class="product-categories-grid">
-            <a class="product-cat-btn" href="products.html?category=website">홈페이지</a>
-            <a class="product-cat-btn" href="products.html?category=sns">SNS</a>
-            <a class="product-cat-btn" href="products.html?category=video">영상 편집</a>
-            <a class="product-cat-btn" href="products.html?category=branding">브랜딩</a>
-            <a class="product-cat-btn" href="products.html?category=book">책자/카탈로그</a>
-            <a class="product-cat-btn" href="products.html?category=ppt">PPT</a>
-            <a class="product-cat-btn" href="products.html?category=outdoor">옥외 홍보물</a>
-            <a class="product-cat-btn" href="products.html?category=business-card">명함</a>
-            <a class="product-cat-btn" href="products.html?category=sticker">스티커</a>
-            <a class="product-cat-btn" href="products.html?category=invitation">초대장</a>
-            <a class="product-cat-btn" href="products.html?category=envelope">봉투</a>
-            <a class="product-cat-btn" href="products.html?category=election">선거홍보물</a>
+          <div class="product-categories-header">
+            <span class="product-cat-badge">판매 서비스</span>
+            <h2 class="product-cat-title">레드빈디자인에서 판매 중인 디자인 상품</h2>
+            <p class="product-categories-desc">홈페이지, SNS, 브랜딩, 책자, 인쇄물까지 필요한 디자인 서비스를 카테고리별로 확인해보세요.</p>
           </div>
-        </div>
-
-        <div style="margin-top:32px;text-align:center;">
-          <a href="products.html" style="display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border:1px solid rgba(196,18,48,0.4);color:#ffd7dc;font-size:14px;font-weight:700;letter-spacing:0.02em;transition:background 0.2s;" onmouseover="this.style.background='rgba(196,18,48,0.15)'" onmouseout="this.style.background='transparent'">판매 서비스 전체 안내 보기 →</a>
+          <!-- 대표 상품 -->
+          <div class="product-cat-featured-grid">
+            <a class="product-cat-featured-btn" href="products.html?category=website">
+              <span class="pcf-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </span>
+              <span class="pcf-label">홈페이지</span>
+              <span class="pcf-desc">반응형 웹사이트 제작</span>
+            </a>
+            <a class="product-cat-featured-btn" href="products.html?category=sns">
+              <span class="pcf-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </span>
+              <span class="pcf-label">SNS 디자인</span>
+              <span class="pcf-desc">피드·스토리·배너 소재</span>
+            </a>
+            <a class="product-cat-featured-btn" href="products.html?category=book">
+              <span class="pcf-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <span class="pcf-label">책자/카탈로그</span>
+              <span class="pcf-desc">브로슈어·제안서·카탈로그</span>
+            </a>
+            <a class="product-cat-featured-btn" href="products.html?category=branding">
+              <span class="pcf-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <span class="pcf-label">브랜딩</span>
+              <span class="pcf-desc">로고·CI·브랜드 가이드</span>
+            </a>
+          </div>
+          <!-- 기타 상품 -->
+          <div class="product-cat-chips">
+            <a class="product-cat-chip" href="products.html?category=video">영상 편집</a>
+            <a class="product-cat-chip" href="products.html?category=ppt">PPT</a>
+            <a class="product-cat-chip" href="products.html?category=outdoor">옥외 홍보물</a>
+            <a class="product-cat-chip" href="products.html?category=business-card">명함</a>
+            <a class="product-cat-chip" href="products.html?category=sticker">스티커</a>
+            <a class="product-cat-chip" href="products.html?category=invitation">초대장</a>
+            <a class="product-cat-chip" href="products.html?category=envelope">봉투</a>
+            <a class="product-cat-chip" href="products.html?category=election">선거홍보물</a>
+          </div>
+          <div class="product-cat-cta-wrap">
+            <p class="product-cat-pre-cta">상품별 구성과 기본 견적을 확인해보세요.</p>
+            <a href="products.html" class="product-cat-cta">전체 상품 보러가기 →</a>
+          </div>
         </div>
       </div>
     </section>
@@ -542,7 +575,7 @@
     "name": "레드빈디자인",
     "alternateName": ["RedBean Design", "레드빈"],
     "url": "https://redbeandesign.co.kr/",
-    "logo": "https://redbeandesign.co.kr/홈페이지 제작 이미지/메인 이미지.png",
+    "logo": "https://redbeandesign.co.kr/assets/images/hero-main.png",
     "description": "레드빈디자인은 수원을 기반으로 홈페이지 제작, 상세페이지 디자인, 브랜드 아이덴티티, 광고·마케팅 디자인을 제공하는 디자인 스튜디오입니다.",
     "address": {
       "@type": "PostalAddress",
