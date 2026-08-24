@@ -8,6 +8,13 @@
   <link rel="stylesheet" href="style.css">
   <script src="admin-login.js" defer></script>
   <style>
+    /* ── 관리자 페이지 전용 CSS 변수 (style.css 미정의 항목 보완) ── */
+    :root {
+      --panel:  #111214;
+      --silver: #b8b8c0;
+      --muted:  #808090;
+    }
+
     .admin-page {
       min-height: 100vh;
       display: grid;
@@ -19,13 +26,24 @@
     .admin-box {
       width: min(100%, 420px);
       padding: 32px;
-      background: var(--panel);
-      border: 1px solid var(--line);
+      background: #111214;
+      border: 1px solid rgba(255,255,255,0.08);
     }
 
     .admin-box h1 {
       margin-bottom: 24px;
       font-size: 34px;
+      color: #ffffff;
+    }
+
+    .eyebrow {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ef1738;
     }
 
     .admin-form {
@@ -36,17 +54,67 @@
     .admin-form label {
       display: grid;
       gap: 8px;
-      color: var(--silver);
+      color: #b8b8c0;
       font-weight: 800;
     }
 
     .admin-form input {
       min-height: 48px;
       padding: 0 14px;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(255,255,255,0.08);
       background: #0b0b0d;
-      color: var(--text);
+      color: #ffffff;
       font: inherit;
+      outline: none;
+      transition: border-color 0.18s;
+    }
+
+    .admin-form input::placeholder {
+      color: #808090;
+    }
+
+    .admin-form input:focus {
+      border-color: #ef1738;
+    }
+
+    /* 로그인 버튼 — style.css의 button{background:none} 전역 규칙 덮어쓰기 */
+    .admin-form .btn.primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 0 22px;
+      background: #ef1738;
+      color: #ffffff;
+      border: none;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .admin-form .btn.primary:hover {
+      background: #f53050;
+      color: #ffffff;
+    }
+
+    .admin-form .btn.primary:active {
+      background: #c8102e;
+      color: #ffffff;
+    }
+
+    .admin-form .btn.primary:disabled {
+      background: #ef1738;
+      color: #ffffff;
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .admin-form .btn.primary:focus-visible {
+      outline: 2px solid #ef1738;
+      outline-offset: 2px;
     }
 
     .admin-message {
