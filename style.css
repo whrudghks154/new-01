@@ -353,11 +353,15 @@ button { cursor: pointer; font: inherit; background: none; border: none; }
 }
 .ticker-track {
   display: flex;
-  gap: 32px;
   width: max-content;
   animation: ticker 22s linear infinite;
 }
-.ticker-track span {
+.ticker-set {
+  display: flex;
+  gap: 32px;
+  padding-right: 32px; /* 세트 끝에 gap과 동일한 간격 → 이음새 매끄럽게 */
+}
+.ticker-set span {
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -365,7 +369,7 @@ button { cursor: pointer; font: inherit; background: none; border: none; }
   color: rgba(255,255,255,0.28);
   white-space: nowrap;
 }
-.ticker-track span:nth-child(even) { color: var(--red); opacity: 0.6; }
+.ticker-set span:nth-child(even) { color: var(--red); opacity: 0.6; }
 @keyframes ticker {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
