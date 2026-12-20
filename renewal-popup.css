@@ -30,3 +30,10 @@
 .rb-popup__bar button:focus-visible { color: #fff; background: rgba(255, 255, 255, 0.08); outline: none; }
 @keyframes rb-popup-fade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .rb-popup { animation: none; } }
+.rb-popup__notice {
+  display: block; padding: 11px 16px;
+  font: 500 13px/1.4 'Pretendard', -apple-system, sans-serif;
+  color: #1F1A17; text-align: center; text-decoration: underline; text-underline-offset: 3px;
+  background: #EADFCF; border-top: 1px solid rgba(31, 26, 23, 0.12);
+}
+.rb-popup__notice:hover, .rb-popup__notice:focus-visible { background: #E2D4C0; outline: none; }
