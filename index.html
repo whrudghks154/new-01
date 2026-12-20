@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="renewal-popup.css">
   <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
 </head>
 <body>
@@ -556,8 +557,21 @@
     </div>
   </footer>
 
+  <!-- ══ 2027 리뉴얼 안내 팝업 ══ -->
+  <div class="rb-popup" role="dialog" aria-modal="true" aria-label="홈페이지 리뉴얼 안내" data-renewal-popup hidden>
+    <div class="rb-popup__box">
+      <img class="rb-popup__img" src="assets/popup/renewal-2027.png" width="500" height="600"
+           alt="2027년 1월 1일, 리뉴얼된 홈페이지로 다시 찾아뵙겠습니다. 더 보기 쉬운 포트폴리오와 간편한 상담 문의로 레드빈디자인 홈페이지를 새롭게 준비하고 있습니다. 리뉴얼 기간 문의 010-8945-7660">
+      <div class="rb-popup__bar">
+        <button type="button" data-popup-today>오늘 하루 보지 않기</button>
+        <button type="button" data-popup-close>닫기</button>
+      </div>
+    </div>
+  </div>
+
   <script src="portfolio-data.js"></script>
   <script src="script.js"></script>
+  <script src="renewal-popup.js"></script>
 
   <script type="application/ld+json">
   {

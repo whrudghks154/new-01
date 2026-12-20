@@ -1,0 +1,32 @@
+/* ══ 2027 리뉴얼 안내 팝업 (2027-01-01 이후 삭제해도 됨) ══ */
+.rb-popup[hidden] { display: none; }
+.rb-popup {
+  position: fixed; top: 0; left: 0; z-index: 9999;
+  width: var(--rb-vw, 100%); height: var(--rb-vh, 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  animation: rb-popup-fade .25s ease-out;
+}
+.rb-popup__box {
+  width: min(500px, 100%);
+  background: #F5EFE6;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.rb-popup__img { display: block; width: 100%; height: auto; }
+.rb-popup__bar {
+  display: flex; justify-content: space-between; align-items: stretch;
+  background: #1F1A17;
+}
+.rb-popup__bar button {
+  flex: 1; padding: 14px 16px;
+  font: 500 14px/1 'Pretendard', -apple-system, sans-serif;
+  color: rgba(255, 255, 255, 0.85);
+  background: none; border: 0; cursor: pointer;
+}
+.rb-popup__bar button + button { border-left: 1px solid rgba(255, 255, 255, 0.15); }
+.rb-popup__bar button:hover,
+.rb-popup__bar button:focus-visible { color: #fff; background: rgba(255, 255, 255, 0.08); outline: none; }
+@keyframes rb-popup-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rb-popup { animation: none; } }
