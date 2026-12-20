@@ -1,0 +1,36 @@
+# 2027-01-01 00:00 (한국 시간)에 리뉴얼 홈페이지(renewal-2027 브랜치)를 main으로 올립니다.
+# main에 올라가면 Vercel이 자동으로 운영 사이트에 배포합니다.
+# GitHub 예약 실행은 몇 분~한 시간 늦을 수 있어 세 번 시도하며, 이미 올라갔으면 아무것도 하지 않습니다.
+# 공개를 미루려면 이 파일을 지우거나 GitHub > Actions에서 이 작업을 Disable 하세요.
+name: 2027 리뉴얼 공개
+on:
+  schedule:
+    - cron: '0 15 31 12 *'   # 2027-01-01 00:00 KST
+    - cron: '25 15 31 12 *'  # 00:25 KST 재시도
+    - cron: '10 16 31 12 *'  # 01:10 KST 재시도
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: launch-renewal-2027
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 날짜 확인 (2027년 1월에만 예약 실행)
+        if: github.event_name == 'schedule'
+        run: |
+          now=$(TZ=Asia/Seoul date +%Y-%m)
+          echo "KST $now"
+          if [ "$now" != "2027-01" ]; then echo "공개일이 아님 - 건너뜀"; echo "SKIP=1" >> "$GITHUB_ENV"; fi
+      - uses: actions/checkout@v4
+        if: env.SKIP != '1'
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: renewal-2027을 main으로 올리기
+        if: env.SKIP != '1'
+        run: |
+          git fetch origin renewal-2027
+          if git merge-base --is-ancestor origin/renewal-2027 HEAD; then echo "이미 공개됨"; exit 0; fi
+          git push origin origin/renewal-2027:refs/heads/main
+          echo "공개 완료: $(git rev-parse --short origin/renewal-2027)"
