@@ -1,4 +1,7 @@
 User-agent: *
+Disallow: /api/
+Disallow: /admin-
+Disallow: /payment
 Allow: /
 
 Sitemap: https://redbeandesign.co.kr/sitemap.xml

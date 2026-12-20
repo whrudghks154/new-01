@@ -1,4 +1,72 @@
 {
   "cleanUrls": false,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/products.html",
+      "destination": "/index.html?view=catalog",
+      "permanent": false
+    },
+    {
+      "source": "/products/detail",
+      "destination": "/index.html?view=detail",
+      "permanent": false
+    },
+    {
+      "source": "/products/detail/index.html",
+      "destination": "/index.html?view=detail",
+      "permanent": false
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/index.html?view=terms",
+      "permanent": false
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/index.html?view=privacy",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(admin-.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ]
 }

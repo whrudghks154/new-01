@@ -1,0 +1,8 @@
+*.md
+db
+tools
+.env*
+node_modules
+*.log
+products
+assets/products-web

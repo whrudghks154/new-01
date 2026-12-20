@@ -1,0 +1,30 @@
+/* 고객용 결제 화면 공통 스타일: 홈페이지(index.html)와 같은 색과 글꼴 */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+:root { --red: #ed343d; --ink: #222326; --muted: #65676d; --line: #e8e8e9; --soft: #f7f7f8; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--soft); font: 16px/1.65 "Pretendard Variable", Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif; letter-spacing: -.03em; word-break: keep-all; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.top { padding: 22px 20px; background: #fff; border-bottom: 1px solid var(--line); text-align: center; }
+.top img { height: 32px; width: auto; vertical-align: middle; }
+.box { width: min(100% - 32px, 560px); margin: 40px auto; padding: 36px; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
+h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.3; letter-spacing: -.045em; }
+p { margin: 0 0 16px; color: var(--muted); }
+dl { margin: 24px 0; border-top: 1px solid var(--ink); }
+dl div { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+dt { flex: none; color: var(--muted); }
+dd { margin: 0; font-weight: 650; text-align: right; overflow-wrap: anywhere; }
+.total dd { color: var(--red); font-size: 24px; line-height: 1.3; }
+.btns { display: grid; gap: 10px; margin-top: 24px; }
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 0 20px; border: 1px solid var(--red); border-radius: 12px; background: var(--red); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #d3262f; }
+.btn.line { background: #fff; border-color: #cfd0d3; color: var(--ink); }
+.btn.line:hover { border-color: var(--ink); }
+.btn:disabled { background: #d9dade; border-color: #d9dade; color: #5c5e64; cursor: not-allowed; }
+.btn:focus-visible, a:focus-visible { outline: 3px solid #222326; outline-offset: 2px; }
+.notice { padding: 14px 16px; border-radius: 12px; background: #fff2ed; color: #a3222a; font-weight: 600; }
+.small { margin: 20px 0 0; font-size: 14px; }
+.message { min-height: 24px; margin: 14px 0 0; font-weight: 600; }
+.message.error { color: #c6202a; }
+.foot { margin: 0 20px 40px; text-align: center; font-size: 14px; color: var(--muted); }
+@media (max-width: 520px) { .box { padding: 26px 20px; margin: 20px auto; } h1 { font-size: 25px; } }

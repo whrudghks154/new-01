@@ -1,4 +1,4 @@
-const { clearSessionCookie, requireAdminPostSecurity } = require("./lib/admin-auth");
+const { clearSessionCookie, requireAdminPostSecurity } = require("./_lib/admin-auth");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {

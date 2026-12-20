@@ -1,6 +1,7 @@
 const crypto = require("crypto");
-const { query } = require("./lib/db");
-const { requireAdmin, requireAdminPostSecurity } = require("./lib/admin-auth");
+const { query } = require("./_lib/db");
+const { settleExpired } = require("./_lib/payment-state");
+const { requireAdmin, requireAdminPostSecurity } = require("./_lib/admin-auth");
 
 const sendJson = (res, statusCode, payload) => {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -66,41 +67,14 @@ const normalizeRequest = (body) => {
 };
 
 const listPaymentRequests = async () => {
-  await query(
-    `update payment_attempts pa
-     set status = 'recovery_required',
-         result_code = coalesce(result_code, 'PROCESSING_TIMEOUT'),
-         result_message = coalesce(result_message, 'processing 만료로 운영 확인 필요'),
-         updated_at = now()
-     from payment_requests pr
-     where pa.payment_request_id = pr.id
-       and pr.status = 'processing'
-       and pr.processing_expires_at is not null
-       and pr.processing_expires_at < now()
-       and pa.status in ('created', 'authenticated')`
-  );
-
-  await query(
-    `update payment_requests
-     set status = 'recovery_required'
-         , updated_at = now()
-     where status = 'processing'
-       and processing_expires_at is not null
-       and processing_expires_at < now()`
-  );
-
-  await query(
-    `update payment_requests
-     set status = 'expired'
-     where status = 'pending'
-       and expires_at is not null
-       and expires_at <= now()`
-  );
+  await settleExpired(query);
 
   const result = await query(
     `select
-       public_token, company_name, item_name, amount, vat_included, memo, status,
-       expires_at, paid_at, closed_at, created_at, updated_at
+       id, public_token, company_name, item_name, amount, vat_included, memo, status,
+       expires_at, paid_at, closed_at, created_at, updated_at,
+       order_no, pay_method, customer_name, phone, email, message, ref_url, deadline,
+       need_tax, biz_number, tax_info, depositor_name, deposit_due_at, items, work_stage
      from payment_requests
      order by created_at desc
      limit 100`

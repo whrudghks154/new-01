@@ -8,23 +8,6 @@
   <link rel="stylesheet" href="style.css">
   <script src="admin-payments.js" defer></script>
   <style>
-    /* ── 관리자 페이지 전용 CSS 변수 (style.css 미정의 항목 보완) ── */
-    :root {
-      --panel:  #111214;
-      --silver: #b8b8c0;
-      --muted:  #808090;
-    }
-
-    .eyebrow {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #ef1738;
-    }
-
     .admin-shell {
       min-height: 100vh;
       padding: 34px 18px 60px;
@@ -47,30 +30,6 @@
     .admin-top h1 {
       margin: 0;
       font-size: 34px;
-      color: #ffffff;
-    }
-
-    /* 로그아웃 버튼 */
-    #logout-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 0 18px;
-      background: transparent;
-      color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.18);
-      font: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.18s, border-color 0.18s;
-    }
-
-    #logout-button:hover {
-      background: #151518;
-      color: #ffffff;
-      border-color: #b8b8c0;
     }
 
     .manager-grid {
@@ -82,13 +41,8 @@
 
     .manager-panel {
       padding: 24px;
-      background: #111214;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .manager-panel h2 {
-      color: #ffffff;
-      margin-bottom: 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
     }
 
     .payment-form,
@@ -102,7 +56,7 @@
     }
 
     .field span {
-      color: #b8b8c0;
+      color: var(--silver);
       font-weight: 800;
     }
 
@@ -110,12 +64,10 @@
     .field textarea {
       min-height: 46px;
       padding: 0 12px;
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid var(--line);
       background: #0b0b0d;
       color: #ffffff;
       font: inherit;
-      outline: none;
-      transition: border-color 0.18s;
     }
 
     .field input::placeholder,
@@ -126,8 +78,10 @@
     .field input:focus,
     .field textarea:focus {
       border-color: #ef1738;
+      outline: none;
     }
 
+    /* datetime-local 아이콘 */
     .field input[type="datetime-local"]::-webkit-calendar-picker-indicator {
       filter: invert(1) brightness(0.8);
       cursor: pointer;
@@ -158,21 +112,26 @@
       color: #ff7b86;
     }
 
-    /* 결제 링크 생성 버튼 — style.css button{background:none} 덮어쓰기 */
+    .created-link {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .created-link input {
+      min-height: 42px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      background: #0b0b0d;
+      color: #b8b8c0;
+    }
+
+    /* 결제 링크 생성 버튼 */
     .payment-form .btn.primary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0 22px;
       background: #ef1738;
       color: #ffffff;
-      border: none;
-      font: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.18s;
     }
 
     .payment-form .btn.primary:hover {
@@ -185,49 +144,29 @@
       color: #ffffff;
     }
 
-    .payment-form .btn.primary:disabled {
-      background: #ef1738;
-      color: #ffffff;
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .created-link {
-      display: grid;
-      gap: 10px;
-      margin-top: 18px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .created-link input {
-      min-height: 42px;
-      padding: 0 10px;
-      border: 1px solid rgba(255,255,255,0.08);
-      background: #0b0b0d;
-      color: #b8b8c0;
-      font: inherit;
-      outline: none;
-    }
-
     /* 링크 복사 버튼 */
     .created-link .btn.secondary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      padding: 0 18px;
       background: transparent;
       color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.18);
-      font: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.18s, border-color 0.18s;
+      border: 1px solid #303036;
     }
 
     .created-link .btn.secondary:hover {
+      background: #151518;
+      color: #ffffff;
+      border-color: #b8b8c0;
+    }
+
+    /* 로그아웃 버튼 */
+    #logout-button {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #303036;
+      min-height: 40px;
+      padding: 0 18px;
+    }
+
+    #logout-button:hover {
       background: #151518;
       color: #ffffff;
       border-color: #b8b8c0;
@@ -242,7 +181,7 @@
     .requests-table th,
     .requests-table td {
       padding: 13px 10px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid var(--line);
       text-align: left;
       vertical-align: top;
       color: #ffffff;
@@ -251,7 +190,6 @@
     .requests-table th {
       color: #808090;
       font-size: 12px;
-      font-weight: 600;
     }
 
     .requests-table td a {
@@ -264,27 +202,29 @@
       color: #ffffff;
     }
 
-    /* 테이블 내 버튼 */
     .requests-table button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       min-height: 34px;
       padding: 0 12px;
       background: transparent;
       color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.18);
+      border: 1px solid #303036;
       font: inherit;
       font-size: 13px;
-      font-weight: 600;
       cursor: pointer;
-      transition: background 0.18s, border-color 0.18s;
     }
 
     .requests-table button:hover {
       background: #151518;
       border-color: #b8b8c0;
     }
+
+    /* 주문 정보가 많아 목록을 넓게 씁니다. */
+    .manager-grid { grid-template-columns: 1fr; }
+    .manager-panel { min-width: 0; overflow-x: auto; }
+    .manager-panel:has(.requests-table) { order: -1; }
+    .requests-table { min-width: 900px; }
+    .requests-table th, .requests-table td { word-break: keep-all; }
+    .requests-table td:first-child, .requests-table td:nth-child(4) { white-space: nowrap; }
 
     @media (max-width: 880px) {
       .manager-grid {
@@ -348,18 +288,19 @@
         </section>
 
         <section class="manager-panel">
-          <h2>요청 목록</h2>
+          <h2>주문 · 결제 목록</h2>
           <p class="admin-message" id="list-message"></p>
           <table class="requests-table">
             <thead>
               <tr>
+                <th>주문번호</th>
                 <th>고객사</th>
                 <th>항목</th>
                 <th>금액</th>
                 <th>상태</th>
                 <th>생성일</th>
                 <th>만료일</th>
-                <th>링크</th>
+                <th>처리</th>
               </tr>
             </thead>
             <tbody id="requests-body"></tbody>

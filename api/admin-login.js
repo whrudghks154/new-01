@@ -1,6 +1,6 @@
 const crypto = require("crypto");
-const { query } = require("./lib/db");
-const { getSessionSecret, requireAdminPostSecurity, setSessionCookie, verifyPassword } = require("./lib/admin-auth");
+const { query } = require("./_lib/db");
+const { getSessionSecret, requireAdminPostSecurity, setSessionCookie, verifyPassword } = require("./_lib/admin-auth");
 
 const LOGIN_WINDOW_MINUTES = 10;
 const LOGIN_MAX_FAILURES = 5;

@@ -1,5 +1,6 @@
 const crypto = require("crypto");
-const { withTransaction } = require("./lib/db");
+const { withTransaction } = require("./_lib/db");
+const { settleExpired } = require("./_lib/payment-state");
 
 const TOKEN_TTL_MS = 10 * 60 * 1000;
 const PROCESSING_TTL_MINUTES = 15;
@@ -69,42 +70,25 @@ module.exports = async function handler(req, res) {
     const config = await withTransaction(async (client) => {
       const orderId = createOrderId();
 
-      await client.query(
-        `update payment_attempts pa
-         set status = 'recovery_required',
-             result_code = coalesce(result_code, 'PROCESSING_TIMEOUT'),
-             result_message = coalesce(result_message, 'processing 만료로 운영 확인 필요'),
-             updated_at = now()
-         from payment_requests pr
-         where pa.payment_request_id = pr.id
-           and pr.public_token = $1
-           and pr.status = 'processing'
-           and pr.processing_expires_at is not null
-           and pr.processing_expires_at < now()
-           and pa.status in ('created', 'authenticated')`,
-        [token]
-      );
+      await settleExpired((sql, params) => client.query(sql, params), token);
 
-      await client.query(
-        `update payment_requests
-         set status = 'recovery_required'
-             , updated_at = now()
-         where public_token = $1
-           and status = 'processing'
-           and processing_expires_at is not null
-           and processing_expires_at < now()`,
-        [token]
-      );
-
-      await client.query(
-        `update payment_requests
-         set status = 'expired'
-         where public_token = $1
-           and status = 'pending'
-           and expires_at is not null
-           and expires_at <= now()`,
-        [token]
-      );
+      /* 결제창을 닫고 다시 누른 경우: 승인 전(created)인 이전 시도를 무효로 만든 뒤 새로 시작합니다.
+         무효가 된 시도는 뒤늦게 인증이 돌아와도 승인되지 않으므로 두 번 결제되지 않습니다. */
+      const row = (await client.query("select id, status from payment_requests where public_token = $1 for update", [token])).rows[0];
+      if (row && row.status === "processing") {
+        await client.query(
+          `update payment_attempts set status = 'failed', result_code = 'SUPERSEDED', result_message = '고객이 결제를 다시 시작함'
+           where payment_request_id = $1 and status = 'created'`,
+          [row.id]
+        );
+        await client.query(
+          `update payment_requests set status = 'pending'
+           where id = $1 and not exists (
+             select 1 from payment_attempts where payment_request_id = $1 and status <> 'failed'
+           )`,
+          [row.id]
+        );
+      }
 
       const locked = await client.query(
         `update payment_requests

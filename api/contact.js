@@ -3,13 +3,13 @@ const nodemailer = require("nodemailer");
 const MAX_FIELD_LENGTH = 2000;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
-const DEFAULT_CONTACT_TO = "whrudghks154@naver.com";
+const DEFAULT_CONTACT_TO = "red@redbeandesign.co.kr";
 const requestBuckets = new Map();
 
 const validators = {
   name: (value) => typeof value === "string" && value.trim().length >= 2,
   phone: (value) => typeof value === "string" && /^[0-9\-+\s()]{8,}$/.test(value.trim()),
-  email: (value) => typeof value === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()),
+  email: (value) => typeof value === "string" && /^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:".]{2,}$/.test(value.trim()),
   service: (value) => typeof value === "string" && value.trim().length > 0,
   message: (value) => typeof value === "string" && value.trim().length >= 10
 };

@@ -1,0 +1,880 @@
+{
+ "logo": {
+  "name": "로고 디자인",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 220000,
+    "word": "",
+    "max": 1
+   },
+   {
+    "label": "고급형",
+    "price": 550000,
+    "word": "",
+    "max": 1
+   }
+  ]
+ },
+ "regular-card": {
+  "name": "일반 명함",
+  "options": [
+   {
+    "label": "단면",
+    "price": 55000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "양면",
+    "price": 77000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "premium-card": {
+  "name": "고급 명함",
+  "options": [
+   {
+    "label": "단면",
+    "price": 99000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "양면",
+    "price": 143000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "leaflet": {
+  "name": "3단 리플렛",
+  "options": [
+   {
+    "label": "단면",
+    "price": 110000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "양면",
+    "price": 220000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "poster": {
+  "name": "포스터",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 110000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 132000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "flyer": {
+  "name": "전단지",
+  "options": [
+   {
+    "label": "단면",
+    "price": 55000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "양면",
+    "price": 110000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "banner": {
+  "name": "현수막",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 66000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 110000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "x-banner": {
+  "name": "X배너",
+  "options": [
+   {
+    "label": "단면",
+    "price": 88000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "양면",
+    "price": 132000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "rb-custom-4": {
+  "name": "메뉴판",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 66000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "regular-sticker": {
+  "name": "일반 스티커",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 22000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 88000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "premium-sticker": {
+  "name": "고급 스티커",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 44000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 165000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "invitation": {
+  "name": "초대장",
+  "options": [
+   {
+    "label": "단면",
+    "price": 77000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "양면",
+    "price": 110000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "large-envelope": {
+  "name": "대봉투",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 66000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 110000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "medium-envelope": {
+  "name": "중봉투",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 55000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 93500,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "small-envelope": {
+  "name": "소봉투",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 44000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 77000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "catalog-book": {
+  "name": "카탈로그",
+  "unit": "쪽",
+  "price": 44000,
+  "min": 4,
+  "max": 400,
+  "step": 4
+ },
+ "brochure": {
+  "name": "브로슈어",
+  "unit": "쪽",
+  "price": 44000,
+  "min": 4,
+  "max": 400,
+  "step": 4
+ },
+ "company-intro-book": {
+  "name": "회사소개서 · 책자형",
+  "unit": "쪽",
+  "price": 44000,
+  "min": 4,
+  "max": 400,
+  "step": 4
+ },
+ "report": {
+  "name": "보고서",
+  "unit": "쪽",
+  "price": 44000,
+  "min": 4,
+  "max": 400,
+  "step": 4
+ },
+ "esg-report": {
+  "name": "ESG보고서",
+  "unit": "쪽",
+  "price": 44000,
+  "min": 4,
+  "max": 400,
+  "step": 4
+ },
+ "newsletter": {
+  "name": "소식지",
+  "unit": "쪽",
+  "price": 44000,
+  "min": 4,
+  "max": 400,
+  "step": 4
+ },
+ "periodical": {
+  "name": "정기간행물",
+  "unit": "쪽",
+  "price": 44000,
+  "min": 4,
+  "max": 400,
+  "step": 4
+ },
+ "magazine": {
+  "name": "잡지",
+  "unit": "쪽",
+  "price": 44000,
+  "min": 4,
+  "max": 400,
+  "step": 4
+ },
+ "gift-certificate": {
+  "name": "상품권",
+  "options": [
+   {
+    "label": "단면",
+    "price": 66000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "양면",
+    "price": 99000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "ticket": {
+  "name": "티켓",
+  "options": [
+   {
+    "label": "단면",
+    "price": 55000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "양면",
+    "price": 88000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "postcard": {
+  "name": "엽서",
+  "options": [
+   {
+    "label": "단면",
+    "price": 44000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "양면",
+    "price": 71500,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "coupon": {
+  "name": "쿠폰",
+  "options": [
+   {
+    "label": "단면",
+    "price": 44000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "양면",
+    "price": 66000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "rb-pack-2": {
+  "name": "책표지·내지",
+  "options": [
+   {
+    "label": "내지 기본형",
+    "price": 44000,
+    "word": "P",
+    "max": 500
+   },
+   {
+    "label": "표지 기본형",
+    "price": 176000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "내지 고급형",
+    "price": 66000,
+    "word": "P",
+    "max": 500
+   },
+   {
+    "label": "표지 고급형",
+    "price": 220000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "rb-pack-3": {
+  "name": "전자책 표지·내지",
+  "options": [
+   {
+    "label": "내지 기본형",
+    "price": 44000,
+    "word": "P",
+    "max": 500
+   },
+   {
+    "label": "표지 기본형",
+    "price": 176000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "내지 고급형",
+    "price": 66000,
+    "word": "P",
+    "max": 500
+   },
+   {
+    "label": "표지 고급형",
+    "price": 220000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "rb-pack-4": {
+  "name": "앨범커버",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 220000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 440000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "rb-pack-5": {
+  "name": "라벨·슬리브 디자인",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 220000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 330000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "rb-pack-6": {
+  "name": "쇼핑백·포장지",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 220000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 330000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "website": {
+  "name": "홈페이지 · 웹 UI·UX",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 880000,
+    "word": "",
+    "max": 1
+   },
+   {
+    "label": "고급형",
+    "price": 1650000,
+    "word": "",
+    "max": 1
+   }
+  ]
+ },
+ "detail-page": {
+  "name": "상세페이지",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 330000,
+    "word": "",
+    "max": 1
+   },
+   {
+    "label": "고급형",
+    "price": 660000,
+    "word": "",
+    "max": 1
+   }
+  ]
+ },
+ "product-detail": {
+  "name": "상품 상세페이지",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 440000,
+    "word": "",
+    "max": 1
+   },
+   {
+    "label": "고급형",
+    "price": 880000,
+    "word": "",
+    "max": 1
+   }
+  ]
+ },
+ "insta-thumb": {
+  "name": "인스타그램 썸네일",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 44000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 66000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "naver-blog-thumb": {
+  "name": "네이버 블로그 썸네일",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 33000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 55000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "youtube-thumb": {
+  "name": "유튜브 썸네일",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 44000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 55000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "web-banner": {
+  "name": "웹 배너",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 55000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 110000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "naver-cafe": {
+  "name": "네이버 카페 디자인",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 165000,
+    "word": "",
+    "max": 1
+   },
+   {
+    "label": "고급형",
+    "price": 330000,
+    "word": "",
+    "max": 1
+   }
+  ]
+ },
+ "rb-sns-6": {
+  "name": "카드뉴스",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 66000,
+    "word": "P",
+    "max": 500
+   },
+   {
+    "label": "고급형",
+    "price": 88000,
+    "word": "P",
+    "max": 500
+   }
+  ]
+ },
+ "rb-sns-8": {
+  "name": "이메일 뉴스레터",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 220000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 330000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "proposal-ppt": {
+  "name": "제안서 · PPT형",
+  "unit": "쪽",
+  "price": 55000,
+  "min": 4,
+  "max": 200,
+  "step": 4
+ },
+ "company-intro-ppt": {
+  "name": "회사소개서 · PPT형",
+  "unit": "쪽",
+  "price": 55000,
+  "min": 4,
+  "max": 200,
+  "step": 4
+ },
+ "rb-ppt-2": {
+  "name": "포토샵·파일변환",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 33000,
+    "word": "컷",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 55000,
+    "word": "컷",
+    "max": 99
+   }
+  ]
+ },
+ "rb-ppt-3": {
+  "name": "인포그래픽 디자인",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 110000,
+    "word": "컷",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 220000,
+    "word": "컷",
+    "max": 99
+   }
+  ]
+ },
+ "rb-ppt-4": {
+  "name": "사진 보정·합성",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 33000,
+    "word": "컷",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 55000,
+    "word": "컷",
+    "max": 99
+   }
+  ]
+ },
+ "rb-ppt-5": {
+  "name": "벡터 변환·누끼",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 33000,
+    "word": "컷",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 55000,
+    "word": "컷",
+    "max": 99
+   }
+  ]
+ },
+ "signboard": {
+  "name": "간판",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 165000,
+    "word": "",
+    "max": 1
+   },
+   {
+    "label": "고급형",
+    "price": 385000,
+    "word": "",
+    "max": 1
+   }
+  ]
+ },
+ "video-edit": {
+  "name": "영상편집",
+  "unit": "분",
+  "price": 165000,
+  "min": 1,
+  "max": 120,
+  "step": 1
+ },
+ "caption-work": {
+  "name": "자막작업",
+  "unit": "분",
+  "price": 22000,
+  "min": 1,
+  "max": 120,
+  "step": 1
+ },
+ "graphic-work": {
+  "name": "모션그래픽",
+  "unit": "분",
+  "price": 330000,
+  "min": 1,
+  "max": 120,
+  "step": 1
+ },
+ "election-report": {
+  "name": "선거공보",
+  "unit": "쪽",
+  "price": 44000,
+  "min": 4,
+  "max": 40,
+  "step": 4
+ },
+ "election-report-3fold": {
+  "name": "선거공보 3단접지",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 220000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 385000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "election-report-2fold": {
+  "name": "선거공보 2단접지",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 187000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 330000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "election-poster": {
+  "name": "선거벽보 포스터",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 165000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 308000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "election-card": {
+  "name": "선거 명함",
+  "options": [
+   {
+    "label": "단면",
+    "price": 88000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "양면",
+    "price": 132000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ },
+ "rb-other-3": {
+  "name": "바코드·QR코드",
+  "options": [
+   {
+    "label": "기본형",
+    "price": 22000,
+    "word": "종",
+    "max": 99
+   },
+   {
+    "label": "고급형",
+    "price": 33000,
+    "word": "종",
+    "max": 99
+   }
+  ]
+ }
+}

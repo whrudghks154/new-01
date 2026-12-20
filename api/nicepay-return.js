@@ -1,5 +1,6 @@
 const crypto = require("crypto");
-const { query, withTransaction } = require("./lib/db");
+const { query, withTransaction } = require("./_lib/db");
+const { notifyPaid } = require("./_lib/mail");
 
 const redirect = (res, location) => {
   res.statusCode = 302;
@@ -290,11 +291,20 @@ module.exports = async function handler(req, res) {
   let attempt;
 
   if (authResultCode !== "0000") {
-    console.warn("NICEPAY_AUTH_FAILED_REVIEW_REQUIRED", {
-      authResultCode,
-      hasOrderId: Boolean(orderId)
-    });
-    return redirect(res, "/payment-review.html");
+    console.warn("NICEPAY_AUTH_FAILED", { authResultCode, hasOrderId: Boolean(orderId) });
+    /* 카드 인증이 끝나지 않으면 승인 요청을 보내지 않으므로 결제된 금액이 없습니다. 승인 전인 시도만 닫고 다시 결제할 수 있게 합니다. */
+    if (orderId && verifyOrderToken({ token: mallReserved, orderId, amount, secret: signingSecret })) {
+      const closed = await query(
+        `update payment_attempts set status = 'failed', auth_result_code = $2, result_message = '카드 인증 취소 또는 실패'
+         where order_id = $1 and status = 'created' returning payment_request_id`,
+        [orderId, authResultCode.slice(0, 20) || null]
+      ).catch((error) => { console.error("NICEPAY_AUTH_FAIL_SAVE_ERROR", { orderId, message: error.message }); return { rows: [] }; });
+      if (closed.rows.length) {
+        await query("update payment_requests set status = 'pending', processing_expires_at = null where id = $1 and status = 'processing'", [closed.rows[0].payment_request_id])
+          .catch((error) => console.error("NICEPAY_REQUEST_RESET_ERROR", { orderId, message: error.message }));
+      }
+    }
+    return redirect(res, "/payment-failed.html?reason=auth");
   }
 
   if (!authToken || !signature || !tid || !receivedClientId || !orderId || !Number.isInteger(amount)) {
@@ -477,9 +487,10 @@ module.exports = async function handler(req, res) {
         [orderId, approval.resultCode || null]
       ).catch(() => {});
 
-      return redirect(res, "/payment-complete.html?recovery=required");
+      return redirect(res, "/payment-review.html");
     }
 
+    await notifyPaid(attempt.request_id);
     return redirect(res, "/payment-complete.html");
   } catch (error) {
     if (error.resultUnknown || !error.definiteFailure) {
