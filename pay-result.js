@@ -3,7 +3,7 @@
   const $ = (id) => document.getElementById(id);
   let order = null;
   try { order = JSON.parse(sessionStorage.getItem("rb_done"))[0]; } catch { /* 저장된 주문 없음 */ }
-  if (!order || order.pay !== "card" || !order.no) return;
+  if (!order || order.pay === "bank" || !order.no) return;
   $("order-no").textContent = order.no;
   $("order-name").textContent = order.names + " (" + order.option + ")";
   $("order").hidden = false;

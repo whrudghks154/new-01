@@ -1,6 +1,7 @@
 const crypto = require("crypto");
 const { withTransaction } = require("./_lib/db");
 const { settleExpired } = require("./_lib/payment-state");
+const { METHODS, VBANK_HOURS, cutBytes } = require("./_lib/methods");
 
 const TOKEN_TTL_MS = 10 * 60 * 1000;
 const PROCESSING_TTL_MINUTES = 15;
@@ -97,7 +98,7 @@ module.exports = async function handler(req, res) {
          where public_token = $1
            and status = 'pending'
            and (expires_at is null or expires_at > now())
-         returning id, goods_name, item_name, amount`,
+         returning id, goods_name, item_name, amount, pay_method, need_tax, customer_name, company_name, phone_digits, email`,
         [token, PROCESSING_TTL_MINUTES]
       );
 
@@ -114,7 +115,20 @@ module.exports = async function handler(req, res) {
         [request.id, orderId, request.amount]
       );
 
+      const method = METHODS[request.pay_method] && METHODS[request.pay_method].nicepay ? request.pay_method : "card";
+      const buyer = {
+        buyerName: cutBytes(request.customer_name, 30),
+        buyerTel: String(request.phone_digits || "").slice(0, 40),
+        buyerEmail: Buffer.byteLength(String(request.email || "")) <= 60 ? request.email : ""
+      };
+
       return {
+        method: METHODS[method].nicepay,
+        useEscrow: METHODS[method].escrow,
+        ...Object.fromEntries(Object.entries(buyer).filter(([, value]) => value)),
+        ...(method === "vbank" ? { vbankHolder: "레드빈디자인", vbankValidHours: VBANK_HOURS } : {}),
+        /* 세금계산서를 발행하는 주문은 현금영수증을 함께 발행하지 않습니다. */
+        ...(request.need_tax && method !== "card" ? { directReceiptType: "unPublished" } : {}),
         clientId,
         returnUrl,
         orderId,
@@ -123,7 +137,7 @@ module.exports = async function handler(req, res) {
           amount: request.amount,
           secret: signingSecret
         }),
-        goodsName: request.goods_name,
+        goodsName: cutBytes(request.goods_name, 40),
         displayGoodsName: request.item_name,
         amount: request.amount
       };

@@ -29,7 +29,8 @@
 
   const statusText = (request) => {
     const late = request.status === "awaiting_deposit" && request.deposit_due_at && new Date(request.deposit_due_at) < new Date();
-    const payer = request.pay_method === "bank" ? ` (입금자 ${request.depositor_name || "-"})` : "";
+    const payer = request.pay_method === "bank" ? ` (입금자 ${request.depositor_name || "-"})`
+      : request.pay_method === "vbank" ? " (가상계좌 · 에스크로)" : request.pay_method === "transfer" ? " (계좌이체 · 에스크로)" : "";
     return (STATUS[request.status] || request.status) + payer + (late ? " · 입금 기한 지남" : "");
   };
 
@@ -57,6 +58,8 @@
       request.message,
       `참고 링크: ${request.ref_url || "-"}`,
       `희망 납품일: ${request.deadline || "-"}`,
+      ...(request.vbank ? [`가상계좌: ${request.vbank.bank} ${request.vbank.number}`] : []),
+      ...(["transfer", "vbank"].includes(request.pay_method) ? ["에스크로: 납품 후 나이스페이 관리자 > 결제정보 > 에스크로에서 배송정보를 등록해야 정산됩니다."] : []),
       `세금계산서: ${request.need_tax ? taxText(request) : "불필요"}`
     ].join("\n");
     box.append(title, body);
@@ -81,7 +84,14 @@
   };
 
   const addActions = (cell, request) => {
-    if (request.status === "awaiting_deposit") {
+    if (request.pay_method === "vbank" && ["awaiting_deposit", "recovery_required", "expired"].includes(request.status)) {
+      const button = document.createElement("button");
+      button.className = "btn secondary";
+      button.type = "button";
+      button.textContent = "입금 조회";
+      button.addEventListener("click", () => updateOrder({ id: request.id, action: "check-deposit" }, "나이스페이에서 확인해 주문에 반영했습니다."));
+      cell.appendChild(button);
+    } else if (request.status === "awaiting_deposit") {
       [["confirm-deposit", "입금 확인"], ["cancel-deposit", "주문 취소"]].forEach(([action, label]) => {
         const button = document.createElement("button");
         button.className = "btn secondary";
@@ -126,7 +136,7 @@
       if (request.order_no) row.children[1].appendChild(orderDetails(request));
 
       const linkCell = document.createElement("td");
-      if (request.pay_method === "bank" || request.status === "paid") {
+      if (request.pay_method === "bank" || request.status === "paid" || (request.pay_method === "vbank" && ["awaiting_deposit", "recovery_required", "expired"].includes(request.status))) {
         addActions(linkCell, request);
         row.appendChild(linkCell);
         requestsBody.appendChild(row);

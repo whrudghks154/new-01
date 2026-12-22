@@ -2,6 +2,7 @@ const { query } = require("./_lib/db");
 const { requireAdmin, requireAdminPostSecurity } = require("./_lib/admin-auth");
 const { sendJson, parseBody } = require("./_lib/http");
 const { notifyPaid } = require("./_lib/mail");
+const { checkPayment } = require("./_lib/nicepay-status");
 
 /* 관리자: 입금 확인, 무통장 주문 취소, 작업 단계 변경. 현재 상태가 맞을 때만 바뀝니다. */
 const ACTIONS = {
@@ -19,6 +20,18 @@ module.exports = async function handler(req, res) {
     if (!requireAdmin(req, res) || !requireAdminPostSecurity(req, res)) return undefined;
     const body = parseBody(req);
     const id = String(body.id || "");
+    if (body.action === "check-deposit" && /^[0-9a-f-]{36}$/i.test(id)) {
+      const found = await query(
+        `select pa.tid from payment_requests pr join payment_attempts pa on pa.payment_request_id = pr.id
+         where pr.id = $1 and pr.pay_method = 'vbank' and pr.status in ('awaiting_deposit', 'recovery_required', 'expired') and pa.tid is not null
+         order by pa.created_at desc limit 1`,
+        [id]
+      );
+      if (!found.rows.length) return sendJson(res, 409, { ok: false, code: "STATE_CHANGED", message: "이미 처리되었거나 조회할 수 없는 주문입니다. 목록을 새로고침해 주세요." });
+      const { result } = await checkPayment(found.rows[0].tid);
+      if (result === "ignored") return sendJson(res, 409, { ok: false, code: "NOT_DEPOSITED", message: "아직 입금되지 않았습니다." });
+      return sendJson(res, 200, { ok: true, status: result });
+    }
     const action = Object.prototype.hasOwnProperty.call(ACTIONS, body.action) ? ACTIONS[body.action] : null;
     const stage = Number(body.stage);
     if (!action || !/^[0-9a-f-]{36}$/i.test(id) || (action[1] && !(Number.isInteger(stage) && stage >= 1 && stage <= 5))) {

@@ -39,7 +39,20 @@
     recovery_required: "결제 처리 결과를 확인하고 있습니다. 추가 결제를 진행하지 마시고 레드빈디자인으로 문의해 주세요."
   };
 
+  const METHODS = {
+    transfer: ["계좌이체 (에스크로)", "계좌이체로 결제하기"],
+    vbank: ["무통장 입금 · 가상계좌 (에스크로)", "입금 계좌 받기"]
+  };
+
   const renderRequest = (request) => {
+    if (request.status === "awaiting_deposit" && request.vbank) {
+      window.location.replace(`/payment-vbank.html?token=${encodeURIComponent(token)}`);
+      return;
+    }
+    const [methodText, buttonText] = METHODS[request.payMethod] || ["신용카드 · 체크카드", "카드로 결제하기"];
+    document.querySelector("#pay-method").textContent = methodText;
+    document.querySelector("#escrow-note").hidden = !METHODS[request.payMethod];
+    payButton.textContent = buttonText;
     companyNameEl.textContent = request.companyName;
     goodsNameEl.textContent = request.itemName;
     amountEl.textContent = formatAmount(request.amount);
@@ -118,8 +131,10 @@
       }
 
       window.AUTHNICE.requestPay({
+        ...Object.fromEntries(["buyerName", "buyerTel", "buyerEmail", "vbankHolder", "vbankValidHours", "directReceiptType"].filter((key) => config[key]).map((key) => [key, config[key]])),
         clientId: config.clientId,
-        method: "card",
+        method: config.method,
+        useEscrow: config.useEscrow,
         orderId: config.orderId,
         amount: config.amount,
         goodsName: config.goodsName,

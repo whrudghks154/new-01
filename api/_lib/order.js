@@ -3,6 +3,7 @@ const { query } = require("./db");
 const { priceOrder } = require("./pricing");
 const { sendJson, parseBody, isLimited } = require("./http");
 const { createTransport, ownerAddress } = require("./mail");
+const { METHODS, methodLabel, isEnabled } = require("./methods");
 const site = require("../../site-config.js");
 
 const LINK_TTL_HOURS = 24;
@@ -71,7 +72,7 @@ const firstError = (f, method) => {
   if (f.message.length < 5) return ["message", "요청사항을 5자 이상 입력해 주세요."];
   if (f.refUrl && !/^https?:\/\//i.test(f.refUrl)) return ["refUrl", "파일 링크는 http:// 또는 https://로 시작해야 합니다."];
   if (f.needTax) {
-    if (method !== "bank") return ["needTax", "세금계산서는 무통장 입금 주문에서 신청할 수 있습니다."];
+    if (method === "card") return ["needTax", "세금계산서는 계좌이체나 무통장 입금 주문에서 신청할 수 있습니다."];
     if (!bizOk(f.bizNumber)) return ["bizNumber", "사업자등록번호를 다시 확인해 주세요."];
     if (!f.tax.name) return ["bizName", "세금계산서에 적을 상호를 입력해 주세요."];
     if (!f.tax.owner) return ["bizOwner", "대표자명을 입력해 주세요."];
@@ -87,8 +88,8 @@ const sendMails = async ({ f, order, orderNo, method, paymentUrl, dueAt }) => {
   const items = order.lines.map((x) => `  - ${x.name} / ${x.label} / ${won(x.amount)}${x.spec ? `\n    사양: ${x.spec}` : ""}`);
   const pay = bank
     ? ["▣ 입금 계좌", `  ${site.bank.bank} ${site.bank.account}`, `  예금주: ${site.bank.holder}`, `  입금자명: ${f.depositor}`, ...(due ? [`  입금 기한: ${due}`] : [])]
-    : ["▣ 카드 결제 (24시간 유효)", `  ${paymentUrl}`];
-  const head = [`주문번호: ${orderNo}`, `결제 방법: ${bank ? "무통장 입금" : "카드"}`, `금액: ${won(order.amount)} (VAT 포함)`, "", "▣ 주문 상품", ...items, "", ...pay];
+    : [`▣ ${methodLabel(method)} 결제 (24시간 유효)`, `  ${paymentUrl}`, ...(METHODS[method].escrow ? ["  NICEPAY 에스크로(구매안전서비스)로 결제합니다."] : [])];
+  const head = [`주문번호: ${orderNo}`, `결제 방법: ${methodLabel(method)}`, `금액: ${won(order.amount)} (VAT 포함)`, "", "▣ 주문 상품", ...items, "", ...pay];
   const transporter = createTransport();
   const results = await Promise.allSettled([
     transporter.sendMail({
@@ -103,7 +104,7 @@ const sendMails = async ({ f, order, orderNo, method, paymentUrl, dueAt }) => {
       from: `"레드빈디자인" <${process.env.SMTP_USER}>`,
       to: f.email,
       subject: `[레드빈디자인] 주문 접수 안내 ${orderNo}`,
-      text: [`${f.customerName}님, 주문이 접수되었습니다.`, "", ...head, "", ...(f.needTax ? [`세금계산서는 입금 확인 후 ${f.tax.email}로 보내 드립니다.`] : []), bank ? "주문 후 입금이 확인되기 전까지는 작업을 시작하지 않습니다." : "이미 결제하셨다면 위 결제 링크는 사용하지 않으셔도 됩니다.",
+      text: [`${f.customerName}님, 주문이 접수되었습니다.`, "", ...head, "", ...(f.needTax ? [`세금계산서는 결제 확인 후 ${f.tax.email}로 보내 드립니다.`] : []), bank ? "주문 후 입금이 확인되기 전까지는 작업을 시작하지 않습니다." : "이미 결제하셨다면 위 결제 링크는 사용하지 않으셔도 됩니다.",
         "주문 조회는 주문번호와 연락처로 할 수 있습니다.", "", "레드빈디자인 010-8945-7660"].join("\n")
     })
   ]);
@@ -120,6 +121,7 @@ const createOrder = async (req, res, method) => {
   const body = parseBody(req);
   if (text(body.website)) return sendJson(res, 400, { ok: false, code: "REJECTED", message: "주문을 접수하지 못했습니다." });
 
+  if (!isEnabled(method)) return sendJson(res, 400, { ok: false, code: "METHOD_CLOSED", message: "지금은 쓸 수 없는 결제 방법입니다. 화면을 새로고침해 다시 골라 주세요." });
   const f = readForm(body);
   const bad = firstError(f, method);
   if (bad) return sendJson(res, 400, { ok: false, code: "VALIDATION_FAILED", field: bad[0], message: bad[1] });
@@ -139,7 +141,7 @@ const createOrder = async (req, res, method) => {
   const orderNo = createOrderNo();
   const dueDays = method === "bank" ? Number(site.bank.dueDays) || 0 : 0;
   const dueAt = dueDays > 0 ? new Date(Date.now() + dueDays * 86400000).toISOString() : null;
-  const expiresAt = method === "card" ? new Date(Date.now() + LINK_TTL_HOURS * 3600000).toISOString() : null;
+  const expiresAt = method !== "bank" ? new Date(Date.now() + LINK_TTL_HOURS * 3600000).toISOString() : null;
   try {
     await query(
       `insert into payment_requests
@@ -156,7 +158,7 @@ const createOrder = async (req, res, method) => {
     return sendJson(res, 500, { ok: false, code: "DB_ERROR", message: "주문 처리 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요." });
   }
 
-  const paymentUrl = method === "card" ? `${siteBase(req)}/payment.html?token=${encodeURIComponent(token)}` : null;
+  const paymentUrl = method !== "bank" ? `${siteBase(req)}/payment.html?token=${encodeURIComponent(token)}` : null;
   /* 메일이 실패해도 주문은 저장되어 있으므로 계속 진행합니다. */
   await sendMails({ f, order, orderNo, method, paymentUrl, dueAt }).catch((error) => console.error("ORDER_MAIL_ERROR", { orderNo, message: error.message }));
   return sendJson(res, 200, { ok: true, code: "ORDER_CREATED", orderNo, amount: order.amount, ...(paymentUrl ? { token, paymentUrl } : { depositDueAt: dueAt }) });

@@ -74,7 +74,7 @@ const listPaymentRequests = async () => {
        id, public_token, company_name, item_name, amount, vat_included, memo, status,
        expires_at, paid_at, closed_at, created_at, updated_at,
        order_no, pay_method, customer_name, phone, email, message, ref_url, deadline,
-       need_tax, biz_number, tax_info, depositor_name, deposit_due_at, items, work_stage
+       need_tax, biz_number, tax_info, depositor_name, deposit_due_at, items, work_stage, vbank
      from payment_requests
      order by created_at desc
      limit 100`

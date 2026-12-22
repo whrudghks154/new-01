@@ -1,6 +1,6 @@
 const crypto = require("crypto");
 const { query, withTransaction } = require("./_lib/db");
-const { notifyPaid } = require("./_lib/mail");
+const { notifyPaid, notifyVbank } = require("./_lib/mail");
 
 const redirect = (res, location) => {
   res.statusCode = 302;
@@ -79,7 +79,7 @@ const verifyOrderToken = ({ token, orderId, amount, secret }) => {
   }
 };
 
-const approvePayment = async ({ tid, amount, clientId, secretKey }) => {
+const approvePayment = async ({ tid, amount, clientId, secretKey, isVbank }) => {
   const baseUrl = String(process.env.NICEPAY_API_BASE_URL || "").replace(/\/+$/, "");
 
   if (!baseUrl) {
@@ -136,7 +136,9 @@ const approvePayment = async ({ tid, amount, clientId, secretKey }) => {
     throw error;
   }
 
-  if (payload.status !== "paid" || Number(payload.amount) !== amount) {
+  /* 가상계좌는 승인하면 계좌만 발급되고(ready) 입금은 웹훅으로 알려 옵니다. */
+  const issued = isVbank && payload.status === "ready" && payload.vbank && payload.vbank.vbankNumber;
+  if ((isVbank ? !issued : payload.status !== "paid") || Number(payload.amount) !== amount) {
     const error = new Error("NICEPAY 승인 결과를 확정할 수 없습니다.");
     error.payload = payload;
     error.status = response.status;
@@ -292,10 +294,10 @@ module.exports = async function handler(req, res) {
 
   if (authResultCode !== "0000") {
     console.warn("NICEPAY_AUTH_FAILED", { authResultCode, hasOrderId: Boolean(orderId) });
-    /* 카드 인증이 끝나지 않으면 승인 요청을 보내지 않으므로 결제된 금액이 없습니다. 승인 전인 시도만 닫고 다시 결제할 수 있게 합니다. */
+    /* 결제 인증이 끝나지 않으면 승인 요청을 보내지 않으므로 결제된 금액이 없습니다. 승인 전인 시도만 닫고 다시 결제할 수 있게 합니다. */
     if (orderId && verifyOrderToken({ token: mallReserved, orderId, amount, secret: signingSecret })) {
       const closed = await query(
-        `update payment_attempts set status = 'failed', auth_result_code = $2, result_message = '카드 인증 취소 또는 실패'
+        `update payment_attempts set status = 'failed', auth_result_code = $2, result_message = '결제 인증 취소 또는 실패'
          where order_id = $1 and status = 'created' returning payment_request_id`,
         [orderId, authResultCode.slice(0, 20) || null]
       ).catch((error) => { console.error("NICEPAY_AUTH_FAIL_SAVE_ERROR", { orderId, message: error.message }); return { rows: [] }; });
@@ -324,7 +326,7 @@ module.exports = async function handler(req, res) {
       `select
          pa.id as attempt_id, pa.order_id, pa.amount as attempt_amount, pa.status as attempt_status,
          pr.id as request_id, pr.amount as request_amount, pr.status as request_status,
-         pr.processing_expires_at
+         pr.processing_expires_at, pr.pay_method, pr.public_token
        from payment_attempts pa
        join payment_requests pr on pr.id = pa.payment_request_id
        where pa.order_id = $1
@@ -398,6 +400,8 @@ module.exports = async function handler(req, res) {
     return redirect(res, "/payment-review.html");
   }
 
+  const isVbank = attempt.pay_method === "vbank";
+
   try {
     const claimed = await query(
       `update payment_attempts
@@ -418,9 +422,13 @@ module.exports = async function handler(req, res) {
       tid,
       amount,
       clientId,
-      secretKey
+      secretKey,
+      isVbank
     });
 
+    if (["transfer", "vbank"].includes(attempt.pay_method) && approval.useEscrow !== true) {
+      console.error("NICEPAY_ESCROW_NOT_APPLIED", { tid, orderId, payMethod: attempt.pay_method });
+    }
     console.info("NICEPAY_APPROVED", {
       tid: approval.tid,
       orderId: approval.orderId,
@@ -442,15 +450,17 @@ module.exports = async function handler(req, res) {
 
         const paid = await client.query(
           `update payment_requests pr
-           set status = 'paid',
-               paid_at = now(),
+           set status = case when $2::jsonb is null then 'paid' else 'awaiting_deposit' end,
+               paid_at = case when $2::jsonb is null then now() else null end,
+               vbank = $2::jsonb,
+               deposit_due_at = ($2::jsonb ->> 'dueAt')::timestamptz,
                processing_expires_at = null
            from payment_attempts pa
            where pa.order_id = $1
              and pa.payment_request_id = pr.id
              and pr.status = 'processing'
            returning pr.id`,
-          [orderId]
+          [orderId, isVbank ? JSON.stringify({ bank: approval.vbank.vbankName, number: approval.vbank.vbankNumber, holder: approval.vbank.vbankHolder, dueAt: new Date(approval.vbank.vbankExpDate).toISOString() }) : null]
         );
 
         if (paid.rowCount !== 1) {
@@ -490,6 +500,10 @@ module.exports = async function handler(req, res) {
       return redirect(res, "/payment-review.html");
     }
 
+    if (isVbank) {
+      await notifyVbank(attempt.request_id);
+      return redirect(res, `/payment-vbank.html?token=${encodeURIComponent(attempt.public_token)}`);
+    }
     await notifyPaid(attempt.request_id);
     return redirect(res, "/payment-complete.html");
   } catch (error) {

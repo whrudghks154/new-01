@@ -43,6 +43,14 @@ const settleExpired = async (run, token = null) => {
        and ($1::text is null or public_token = $1)`,
     [token]
   );
+  /* 가상계좌 입금 기한이 지난 주문. 입금 알림이 늦을 수 있어 하루 더 기다립니다. */
+  await run(
+    `update payment_requests
+     set status = 'expired'
+     where status = 'awaiting_deposit' and pay_method = 'vbank' and deposit_due_at < now() - interval '1 day'
+       and ($1::text is null or public_token = $1)`,
+    [token]
+  );
 };
 
 module.exports = { settleExpired };

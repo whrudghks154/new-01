@@ -1,4 +1,5 @@
 const { query } = require("./_lib/db");
+const { methodLabel } = require("./_lib/methods");
 const { sendJson, parseBody, isLimited } = require("./_lib/http");
 
 const PAYMENT = {
@@ -18,7 +19,7 @@ module.exports = async function handler(req, res) {
   if (!orderNo || phone.length < 8) return sendJson(res, 400, { ok: false, code: "VALIDATION_FAILED", message: "주문번호와 연락처를 확인해 주세요." });
   try {
     const { rows } = await query(
-      `select item_name, amount, work_stage, pay_method,
+      `select item_name, amount, work_stage, pay_method, vbank,
               case when status = 'pending' and expires_at <= now() then 'expired' else status end as status
        from payment_requests where order_no = $1 and phone_digits = $2 limit 1`,
       [orderNo, phone]
@@ -27,10 +28,11 @@ module.exports = async function handler(req, res) {
     const row = rows[0];
     return sendJson(res, 200, {
       ok: true, productName: row.item_name, amount: row.amount,
-      payment: `${row.pay_method === "bank" ? "무통장 입금" : "카드"} · ${PAYMENT[row.status] || row.status}`,
+      payment: `${methodLabel(row.pay_method)} · ${PAYMENT[row.status] || row.status}`,
       state: row.status === "paid" ? row.work_stage : 0,
       cancelled: ["cancelled", "closed", "expired"].includes(row.status),
-      waitingDeposit: row.status === "awaiting_deposit"
+      waitingDeposit: row.status === "awaiting_deposit",
+      vbank: row.status === "awaiting_deposit" ? row.vbank : null
     });
   } catch (error) {
     console.error("ORDER_LOOKUP_ERROR", { message: error.message });

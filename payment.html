@@ -19,13 +19,14 @@
     <dl>
       <div><dt>업체명</dt><dd id="company-name">-</dd></div>
       <div><dt>결제 항목</dt><dd id="goods-name">-</dd></div>
-      <div><dt>결제 수단</dt><dd>신용카드 · 체크카드</dd></div>
+      <div><dt>결제 수단</dt><dd id="pay-method">신용카드 · 체크카드</dd></div>
       <div><dt>부가세</dt><dd id="vat-included">-</dd></div>
       <div class="total"><dt>결제 금액</dt><dd id="amount">-</dd></div>
     </dl>
-    <button class="btn" id="pay-button" type="button" disabled>카드로 결제하기</button>
+    <button class="btn" id="pay-button" type="button" disabled>결제하기</button>
+    <p class="small" id="escrow-note" hidden>NICEPAY 에스크로(구매안전서비스)로 결제합니다. 대금은 NICEPAY가 맡아 두었다가 구매를 확인하면 레드빈디자인에 지급합니다.</p>
     <p class="message" id="payment-message" role="status" aria-live="polite"></p>
-    <p class="small">주문서나 상담으로 정한 디자인 용역 서비스를 결제하는 화면입니다. 카드 정보는 나이스페이먼츠에서 처리하며 레드빈디자인은 저장하지 않습니다.<br><a href="/index.html?view=payment#refund" target="_blank" rel="noopener">취소 · 환불 기준 보기</a></p>
+    <p class="small">주문서나 상담으로 정한 디자인 용역 서비스를 결제하는 화면입니다. 카드와 계좌 정보는 나이스페이먼츠에서 처리하며 레드빈디자인은 저장하지 않습니다.<br><a href="/index.html?view=payment#refund" target="_blank" rel="noopener">취소 · 환불 기준 보기</a></p>
   </main>
   <footer class="foot">레드빈디자인 · <a href="tel:01089457660">010-8945-7660</a> · <a href="mailto:red@redbeandesign.co.kr">red@redbeandesign.co.kr</a></footer>
 </body>

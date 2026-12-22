@@ -32,7 +32,7 @@ module.exports = async function handler(req, res) {
     await settleExpired(query, token);
 
     const result = await query(
-      `select company_name, item_name, amount, vat_included, status, expires_at,
+      `select company_name, item_name, amount, vat_included, status, expires_at, pay_method, order_no, vbank,
               exists (select 1 from payment_attempts pa where pa.payment_request_id = payment_requests.id and pa.status <> 'created' and pa.status <> 'failed') as approving
        from payment_requests
        where public_token = $1
@@ -57,7 +57,10 @@ module.exports = async function handler(req, res) {
         amount: row.amount,
         vatIncluded: row.vat_included,
         status: getPublicStatus(row),
-        expiresAt: row.expires_at
+        expiresAt: row.expires_at,
+        payMethod: row.pay_method,
+        orderNo: row.order_no,
+        vbank: row.status === "awaiting_deposit" ? row.vbank : null
       }
     });
   } catch (error) {
