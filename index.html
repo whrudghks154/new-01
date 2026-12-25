@@ -133,7 +133,7 @@ document.body.dataset.page=Object.values(PREVIEW_ROUTES).includes(requestedView)
 document.body.dataset.root='';
 
 ;
-const PREVIEW_ASSETS={"products/banner.jpg": "products/banner.jpg", "products/blog-thumbnail.jpg": "products/blog-thumbnail.jpg", "products/brochure.jpg": "products/brochure.jpg", "products/business-card.jpg": "products/business-card.jpg", "products/caption-work.jpg": "products/caption-work.jpg", "products/catalog.jpg": "products/catalog.jpg", "products/collection0.png": "products/collection0.png", "products/collection1.png": "products/collection1.png", "products/collection10.png": "products/collection10.png", "products/collection2.png": "products/collection2.png", "products/collection3.png": "products/collection3.png", "products/collection4.png": "products/collection4.png", "products/collection5.png": "products/collection5.png", "products/collection6.png": "products/collection6.png", "products/collection7.png": "products/collection7.png", "products/collection8.png": "products/collection8.png", "products/collection9.png": "products/collection9.png", "products/company-profile.jpg": "products/company-profile.jpg", "products/coupon.jpg": "products/coupon.jpg", "products/detail-page.jpg": "products/detail-page.jpg", "products/election-card.png": "products/election-card.png", "products/election-poster.png": "products/election-poster.png", "products/election.png": "products/election.png", "products/envelope.jpg": "products/envelope.jpg", "products/esg-report.png": "products/esg-report.png", "products/flyer.jpg": "products/flyer.jpg", "products/gift-certificate.jpg": "products/gift-certificate.jpg", "products/graphic-work.jpg": "products/graphic-work.jpg", "products/instagram-thumbnail.jpg": "products/instagram-thumbnail.jpg", "products/invitation.jpg": "products/invitation.jpg", "products/leaflet.jpg": "products/leaflet.jpg", "products/logo.jpg": "products/logo.jpg", "products/magazine.jpg": "products/magazine.jpg", "products/naver-cafe.jpg": "products/naver-cafe.jpg", "products/newsletter.jpg": "products/newsletter.jpg", "products/package.jpg": "products/package.jpg", "products/periodical.jpg": "products/periodical.jpg", "products/postcard.jpg": "products/postcard.jpg", "products/poster.jpg": "products/poster.jpg", "products/ppt-company.jpg": "products/ppt-company.jpg", "products/ppt-proposal.jpg": "products/ppt-proposal.jpg", "products/product-detail.jpg": "products/product-detail.jpg", "products/report.jpg": "products/report.jpg", "products/signboard.jpg": "products/signboard.jpg", "products/sticker.jpg": "products/sticker.jpg", "products/ticket.jpg": "products/ticket.jpg", "products/video-edit.jpg": "products/video-edit.jpg", "products/web-banner.jpg": "products/web-banner.jpg", "products/website.jpg": "products/website.jpg", "products/x-banner.jpg": "products/x-banner.jpg", "products/youtube-thumbnail.jpg": "products/youtube-thumbnail.jpg", "assets/logo/redbean-logo-black.png": "assets/logo/redbean-logo-black.png", "assets/logo/redbean-logo-red.png": "assets/logo/redbean-logo-red.png", "assets/logo/redbean-logo-white.png": "assets/logo/redbean-logo-white.png", "assets/portfolio/154체어-리플렛.jpg": "assets/portfolio/154체어-리플렛.jpg", "assets/portfolio/KHSE-카탈로그.jpg": "assets/portfolio/KHSE-카탈로그.jpg", "assets/portfolio/SMANSA-수첩.jpg": "assets/portfolio/SMANSA-수첩.jpg", "assets/portfolio/VIVAR-브로슈어.jpg": "assets/portfolio/VIVAR-브로슈어.jpg", "assets/portfolio/가스안전공사-ESG보고서.jpg": "assets/portfolio/가스안전공사-ESG보고서.jpg", "assets/portfolio/가스안전공사-연차보고서.jpg": "assets/portfolio/가스안전공사-연차보고서.jpg", "assets/portfolio/경북테크노파크-ESG보고서.jpg": "assets/portfolio/경북테크노파크-ESG보고서.jpg", "assets/portfolio/국립광주과학관-지속가능경영-ESG보고서.jpg": "assets/portfolio/국립광주과학관-지속가능경영-ESG보고서.jpg", "assets/portfolio/근로복지공단-PPT.jpg": "assets/portfolio/근로복지공단-PPT.jpg", "assets/portfolio/기술보증기금-ESG-보고서.jpg": "assets/portfolio/기술보증기금-ESG-보고서.jpg", "assets/portfolio/나는-죽을때까지-기자다-자서전.jpg": "assets/portfolio/나는-죽을때까지-기자다-자서전.jpg", "assets/portfolio/대림건기-명함.jpg": "assets/portfolio/대림건기-명함.jpg", "assets/portfolio/대한적십자-해외연수보고서.jpg": "assets/portfolio/대한적십자-해외연수보고서.jpg", "assets/portfolio/동창섬유-카탈로그-패키지.jpg": "assets/portfolio/동창섬유-카탈로그-패키지.jpg", "assets/portfolio/동행-소식지.jpg": "assets/portfolio/동행-소식지.jpg", "assets/portfolio/두잇굿센터-연차보고서.jpg": "assets/portfolio/두잇굿센터-연차보고서.jpg", "assets/portfolio/메가오투-패키지.jpg": "assets/portfolio/메가오투-패키지.jpg", "assets/portfolio/모두모아-소식지.jpg": "assets/portfolio/모두모아-소식지.jpg", "assets/portfolio/범어-라클라쎄-리플렛.jpg": "assets/portfolio/범어-라클라쎄-리플렛.jpg", "assets/portfolio/범어-라클라쎄-브로슈어.jpg": "assets/portfolio/범어-라클라쎄-브로슈어.jpg", "assets/portfolio/블랑키아-카탈로그.jpg": "assets/portfolio/블랑키아-카탈로그.jpg", "assets/portfolio/서울정-정신건강의학과의원-카탈로그.jpg": "assets/portfolio/서울정-정신건강의학과의원-카탈로그.jpg", "assets/portfolio/성균관대학교-연차보고서.jpg": "assets/portfolio/성균관대학교-연차보고서.jpg", "assets/portfolio/세운냉동-회사소개-PPT.jpg": "assets/portfolio/세운냉동-회사소개-PPT.jpg", "assets/portfolio/솔로몬텍-브로슈어.jpg": "assets/portfolio/솔로몬텍-브로슈어.jpg", "assets/portfolio/시화가람-소식지.jpg": "assets/portfolio/시화가람-소식지.jpg", "assets/portfolio/안산문화재단-연차보고서.jpg": "assets/portfolio/안산문화재단-연차보고서.jpg", "assets/portfolio/안산시청소년지원센터-꿈드림-소식지.jpg": "assets/portfolio/안산시청소년지원센터-꿈드림-소식지.jpg", "assets/portfolio/연세대학교-ESG-보고서.jpg": "assets/portfolio/연세대학교-ESG-보고서.jpg", "assets/portfolio/연세대학교-연차보고서.png": "assets/portfolio/연세대학교-연차보고서.png", "assets/portfolio/유타대학-룩북.jpg": "assets/portfolio/유타대학-룩북.jpg", "assets/portfolio/이런협력-저런연대-보고서.jpg": "assets/portfolio/이런협력-저런연대-보고서.jpg", "assets/portfolio/이상형-초대-개인전-포스터.jpg": "assets/portfolio/이상형-초대-개인전-포스터.jpg", "assets/portfolio/중구의류제조업체-라이브러리.jpg": "assets/portfolio/중구의류제조업체-라이브러리.jpg", "assets/portfolio/지앤지주간보호센터-소식지.jpg": "assets/portfolio/지앤지주간보호센터-소식지.jpg", "assets/portfolio/충남대학교-2025소식지.jpg": "assets/portfolio/충남대학교-2025소식지.jpg", "assets/portfolio/킨더가르텐-리플렛.jpg": "assets/portfolio/킨더가르텐-리플렛.jpg", "assets/portfolio/팬덤박스-리플렛.jpg": "assets/portfolio/팬덤박스-리플렛.jpg", "assets/portfolio/퍼스텝-카탈로그.jpg": "assets/portfolio/퍼스텝-카탈로그.jpg", "assets/portfolio/하이쓰리디-FLVMFFPT.jpg": "assets/portfolio/하이쓰리디-FLVMFFPT.jpg", "assets/portfolio/한국도로교통공단-지속가능경영보고서.png": "assets/portfolio/한국도로교통공단-지속가능경영보고서.png", "assets/portfolio/한국로봇산업협력-매뉴얼북.jpg": "assets/portfolio/한국로봇산업협력-매뉴얼북.jpg", "assets/portfolio/한국시과학연구소-제안서.jpg": "assets/portfolio/한국시과학연구소-제안서.jpg", "assets/portfolio/한국외국어대학교-리플렛.jpg": "assets/portfolio/한국외국어대학교-리플렛.jpg", "assets/portfolio/한국전통국악-리플렛.jpg": "assets/portfolio/한국전통국악-리플렛.jpg", "assets/portfolio/헤이푸드-카탈로그.jpg": "assets/portfolio/헤이푸드-카탈로그.jpg"};
+const PREVIEW_ASSETS={"products/banner.jpg": "products/banner.jpg", "products/blog-thumbnail.jpg": "products/blog-thumbnail.jpg", "products/brochure.jpg": "products/brochure.jpg", "products/business-card.jpg": "products/business-card.jpg", "products/caption-work.jpg": "products/caption-work.jpg", "products/catalog.jpg": "products/catalog.jpg", "products/collection0.png": "products/collection0.png", "products/collection1.png": "products/collection1.png", "products/collection10.png": "products/collection10.png", "products/collection2.png": "products/collection2.png", "products/collection3.png": "products/collection3.png", "products/collection4.png": "products/collection4.png", "products/collection5.png": "products/collection5.png", "products/collection6.png": "products/collection6.png", "products/collection7.png": "products/collection7.png", "products/collection8.png": "products/collection8.png", "products/collection9.png": "products/collection9.png", "products/company-profile.jpg": "products/company-profile.jpg", "products/coupon.jpg": "products/coupon.jpg", "products/detail-page.jpg": "products/detail-page.jpg", "products/election-card.png": "products/election-card.png", "products/election-poster.png": "products/election-poster.png", "products/election.png": "products/election.png", "products/envelope.jpg": "products/envelope.jpg", "products/esg-report.png": "products/esg-report.png", "products/flyer.jpg": "products/flyer.jpg", "products/gift-certificate.jpg": "products/gift-certificate.jpg", "products/graphic-work.jpg": "products/graphic-work.jpg", "products/instagram-thumbnail.jpg": "products/instagram-thumbnail.jpg", "products/invitation.jpg": "products/invitation.jpg", "products/leaflet.jpg": "products/leaflet.jpg", "products/logo.jpg": "products/logo.jpg", "products/magazine.jpg": "products/magazine.jpg", "products/naver-cafe.jpg": "products/naver-cafe.jpg", "products/newsletter.jpg": "products/newsletter.jpg", "products/package.jpg": "products/package.jpg", "products/periodical.jpg": "products/periodical.jpg", "products/postcard.jpg": "products/postcard.jpg", "products/poster.jpg": "products/poster.jpg", "products/ppt-company.jpg": "products/ppt-company.jpg", "products/ppt-proposal.jpg": "products/ppt-proposal.jpg", "products/product-detail.jpg": "products/product-detail.jpg", "products/report.jpg": "products/report.jpg", "products/signboard.jpg": "products/signboard.jpg", "products/sticker.jpg": "products/sticker.jpg", "products/ticket.jpg": "products/ticket.jpg", "products/video-edit.jpg": "products/video-edit.jpg", "products/web-banner.jpg": "products/web-banner.jpg", "products/website.jpg": "products/website.jpg", "products/x-banner.jpg": "products/x-banner.jpg", "products/youtube-thumbnail.jpg": "products/youtube-thumbnail.jpg", "assets/logo/redbean-logo-black.png": "assets/logo/redbean-logo-black.png", "assets/logo/redbean-logo-red.png": "assets/logo/redbean-logo-red.png", "assets/logo/redbean-logo-white.png": "assets/logo/redbean-logo-white.png", "assets/portfolio/GTS-구문정독-표지.jpg": "assets/portfolio/GTS-구문정독-표지.jpg", "assets/portfolio/ESG-LEVEL-UP-가이드북.jpg": "assets/portfolio/ESG-LEVEL-UP-가이드북.jpg", "assets/portfolio/울릉해담길-가이드북.jpg": "assets/portfolio/울릉해담길-가이드북.jpg", "assets/portfolio/부산항만공사-인권경영보고서.jpg": "assets/portfolio/부산항만공사-인권경영보고서.jpg", "assets/portfolio/CTR-브로슈어.jpg": "assets/portfolio/CTR-브로슈어.jpg", "assets/portfolio/한국저영향개발협회-소개책자.jpg": "assets/portfolio/한국저영향개발협회-소개책자.jpg", "assets/portfolio/워크와이즈-플러스멘토.jpg": "assets/portfolio/워크와이즈-플러스멘토.jpg", "assets/portfolio/앵글소프트-카탈로그.jpg": "assets/portfolio/앵글소프트-카탈로그.jpg", "assets/portfolio/범호정공-카탈로그.jpg": "assets/portfolio/범호정공-카탈로그.jpg", "assets/portfolio/154체어-리플렛.jpg": "assets/portfolio/154체어-리플렛.jpg", "assets/portfolio/KHSE-카탈로그.jpg": "assets/portfolio/KHSE-카탈로그.jpg", "assets/portfolio/SMANSA-수첩.jpg": "assets/portfolio/SMANSA-수첩.jpg", "assets/portfolio/VIVAR-브로슈어.jpg": "assets/portfolio/VIVAR-브로슈어.jpg", "assets/portfolio/가스안전공사-ESG보고서.jpg": "assets/portfolio/가스안전공사-ESG보고서.jpg", "assets/portfolio/가스안전공사-연차보고서.jpg": "assets/portfolio/가스안전공사-연차보고서.jpg", "assets/portfolio/경북테크노파크-ESG보고서.jpg": "assets/portfolio/경북테크노파크-ESG보고서.jpg", "assets/portfolio/국립광주과학관-지속가능경영-ESG보고서.jpg": "assets/portfolio/국립광주과학관-지속가능경영-ESG보고서.jpg", "assets/portfolio/근로복지공단-PPT.jpg": "assets/portfolio/근로복지공단-PPT.jpg", "assets/portfolio/기술보증기금-ESG-보고서.jpg": "assets/portfolio/기술보증기금-ESG-보고서.jpg", "assets/portfolio/나는-죽을때까지-기자다-자서전.jpg": "assets/portfolio/나는-죽을때까지-기자다-자서전.jpg", "assets/portfolio/대림건기-명함.jpg": "assets/portfolio/대림건기-명함.jpg", "assets/portfolio/대한적십자-해외연수보고서.jpg": "assets/portfolio/대한적십자-해외연수보고서.jpg", "assets/portfolio/동창섬유-카탈로그-패키지.jpg": "assets/portfolio/동창섬유-카탈로그-패키지.jpg", "assets/portfolio/동행-소식지.jpg": "assets/portfolio/동행-소식지.jpg", "assets/portfolio/두잇굿센터-연차보고서.jpg": "assets/portfolio/두잇굿센터-연차보고서.jpg", "assets/portfolio/메가오투-패키지.jpg": "assets/portfolio/메가오투-패키지.jpg", "assets/portfolio/모두모아-소식지.jpg": "assets/portfolio/모두모아-소식지.jpg", "assets/portfolio/범어-라클라쎄-리플렛.jpg": "assets/portfolio/범어-라클라쎄-리플렛.jpg", "assets/portfolio/범어-라클라쎄-브로슈어.jpg": "assets/portfolio/범어-라클라쎄-브로슈어.jpg", "assets/portfolio/블랑키아-카탈로그.jpg": "assets/portfolio/블랑키아-카탈로그.jpg", "assets/portfolio/서울정-정신건강의학과의원-카탈로그.jpg": "assets/portfolio/서울정-정신건강의학과의원-카탈로그.jpg", "assets/portfolio/성균관대학교-연차보고서.jpg": "assets/portfolio/성균관대학교-연차보고서.jpg", "assets/portfolio/세운냉동-회사소개-PPT.jpg": "assets/portfolio/세운냉동-회사소개-PPT.jpg", "assets/portfolio/솔로몬텍-브로슈어.jpg": "assets/portfolio/솔로몬텍-브로슈어.jpg", "assets/portfolio/시화가람-소식지.jpg": "assets/portfolio/시화가람-소식지.jpg", "assets/portfolio/안산문화재단-연차보고서.jpg": "assets/portfolio/안산문화재단-연차보고서.jpg", "assets/portfolio/안산시청소년지원센터-꿈드림-소식지.jpg": "assets/portfolio/안산시청소년지원센터-꿈드림-소식지.jpg", "assets/portfolio/연세대학교-ESG-보고서.jpg": "assets/portfolio/연세대학교-ESG-보고서.jpg", "assets/portfolio/연세대학교-연차보고서.png": "assets/portfolio/연세대학교-연차보고서.png", "assets/portfolio/유타대학-룩북.jpg": "assets/portfolio/유타대학-룩북.jpg", "assets/portfolio/이런협력-저런연대-보고서.jpg": "assets/portfolio/이런협력-저런연대-보고서.jpg", "assets/portfolio/이상형-초대-개인전-포스터.jpg": "assets/portfolio/이상형-초대-개인전-포스터.jpg", "assets/portfolio/중구의류제조업체-라이브러리.jpg": "assets/portfolio/중구의류제조업체-라이브러리.jpg", "assets/portfolio/지앤지주간보호센터-소식지.jpg": "assets/portfolio/지앤지주간보호센터-소식지.jpg", "assets/portfolio/충남대학교-2025소식지.jpg": "assets/portfolio/충남대학교-2025소식지.jpg", "assets/portfolio/킨더가르텐-리플렛.jpg": "assets/portfolio/킨더가르텐-리플렛.jpg", "assets/portfolio/팬덤박스-리플렛.jpg": "assets/portfolio/팬덤박스-리플렛.jpg", "assets/portfolio/퍼스텝-카탈로그.jpg": "assets/portfolio/퍼스텝-카탈로그.jpg", "assets/portfolio/하이쓰리디-FLVMFFPT.jpg": "assets/portfolio/하이쓰리디-FLVMFFPT.jpg", "assets/portfolio/한국도로교통공단-지속가능경영보고서.png": "assets/portfolio/한국도로교통공단-지속가능경영보고서.png", "assets/portfolio/한국로봇산업협력-매뉴얼북.jpg": "assets/portfolio/한국로봇산업협력-매뉴얼북.jpg", "assets/portfolio/한국시과학연구소-제안서.jpg": "assets/portfolio/한국시과학연구소-제안서.jpg", "assets/portfolio/한국외국어대학교-리플렛.jpg": "assets/portfolio/한국외국어대학교-리플렛.jpg", "assets/portfolio/한국전통국악-리플렛.jpg": "assets/portfolio/한국전통국악-리플렛.jpg", "assets/portfolio/헤이푸드-카탈로그.jpg": "assets/portfolio/헤이푸드-카탈로그.jpg"};
 ;
 /* ═══════════════════════════════════════════
    REDBEAN DESIGN — 상품 데이터
@@ -770,6 +770,69 @@ const RB_PRODUCTS = {
 // ══════════════════════════════════════════════════════════
 
 const PORTFOLIO_DATA = [
+  {
+    label: 'PRINT',
+    title: 'GTS 구문정독 교재',
+    description: '영어 교재 표지 디자인',
+    tags: ['교재', '표지', '책자', '영어', '학원', 'GTS'],
+    image: 'assets/portfolio/GTS-구문정독-표지.jpg',
+  },
+  {
+    label: 'PRINT',
+    title: 'ESG LEVEL-UP 가이드북',
+    description: 'ESG 가이드북 디자인',
+    tags: ['ESG', '가이드북', '책자', '핸드북'],
+    image: 'assets/portfolio/ESG-LEVEL-UP-가이드북.jpg',
+  },
+  {
+    label: 'PRINT',
+    title: '울릉해담길 가이드북',
+    description: '울릉해담길 전자책 가이드북 디자인',
+    tags: ['가이드북', '전자책', 'E-BOOK', '관광', '울릉군', '책자'],
+    image: 'assets/portfolio/울릉해담길-가이드북.jpg',
+  },
+  {
+    label: 'PRINT',
+    title: '부산항만공사 인권경영보고서',
+    description: '2022 인권경영보고서 디자인',
+    tags: ['인권경영', '보고서', '부산항만공사', 'BPA', '공공기관'],
+    image: 'assets/portfolio/부산항만공사-인권경영보고서.jpg',
+  },
+  {
+    label: 'PRINT',
+    title: 'CTR 브로슈어',
+    description: '자동차 부품 브로슈어 디자인',
+    tags: ['브로슈어', '카탈로그', '자동차', '부품', 'CTR'],
+    image: 'assets/portfolio/CTR-브로슈어.jpg',
+  },
+  {
+    label: 'PRINT',
+    title: '한국저영향개발협회 소개 책자',
+    description: 'KLIDA 협회 소개 책자 디자인',
+    tags: ['리플렛', '소개', '책자', '협회', 'KLIDA'],
+    image: 'assets/portfolio/한국저영향개발협회-소개책자.jpg',
+  },
+  {
+    label: 'PRINT',
+    title: '워크와이즈 플러스멘토',
+    description: '2024 플러스멘토 책자 디자인',
+    tags: ['책자', '교육', '수업', '브로슈어', '워크와이즈'],
+    image: 'assets/portfolio/워크와이즈-플러스멘토.jpg',
+  },
+  {
+    label: 'PRINT',
+    title: '앵글소프트 카탈로그',
+    description: '무인 주차관제 시스템 카탈로그 디자인',
+    tags: ['카탈로그', '브로슈어', '주차관제', '제품', '앵글소프트'],
+    image: 'assets/portfolio/앵글소프트-카탈로그.jpg',
+  },
+  {
+    label: 'PRINT',
+    title: '범호정공 카탈로그',
+    description: '내진 행거 제품 카탈로그 디자인',
+    tags: ['카탈로그', '브로슈어', '제품', '내진', '건설', '범호정공'],
+    image: 'assets/portfolio/범호정공-카탈로그.jpg',
+  },
   {
     label: 'PRINT',
     title: '154체어 리플렛',
