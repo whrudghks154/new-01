@@ -124,7 +124,7 @@ const ART=[
  [/자막/,'video','caption'],[/모션/,'video','motion'],[/영상/,'video','videoedit'],[/구독제/,'etc','subscribe'],[/템플릿/,'etc','templates'],[/바코드/,'info','barcode'],[/유지보수/,'etc','maintain'],[/.*/,'etc','etc']
 ];
 /* 이미지를 같은 파일 이름으로 바꿨을 때는 이 값을 올립니다. 방문자 브라우저에 저장된 옛 이미지 대신 새 이미지가 바로 보입니다. */
-const IMG_VER='?v=20270101';
+const IMG_VER='?v=20270101b';
 const cache={};
 function find(p){return cache[p.id]||(cache[p.id]=(()=>{const a=ART.find(([r])=>r.test(p.id==='logo'&&r.source==='^logo$'?'logo':p.displayName));return {type:a[1],art:a[2]}})())}
 const api={IMG_VER,TYPES,FEATURES,ART,find,image:p=>'assets/mockups/'+find(p).art+'.webp'+IMG_VER,features:p=>FEATURES.filter(([r])=>r.test(p.displayName)).map(([,t,d])=>[t,d])};
