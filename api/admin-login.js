@@ -1,6 +1,6 @@
 const crypto = require("crypto");
 const { query } = require("./_lib/db");
-const { getSessionSecret, requireAdminPostSecurity, setSessionCookie, verifyPassword } = require("./_lib/admin-auth");
+const { clearSessionCookie, getSessionSecret, requireAdminPostSecurity, setSessionCookie, verifyPassword } = require("./_lib/admin-auth");
 
 const LOGIN_WINDOW_MINUTES = 10;
 const LOGIN_MAX_FAILURES = 5;
@@ -94,6 +94,12 @@ module.exports = async function handler(req, res) {
 
   try {
     if (!requireAdminPostSecurity(req, res)) return;
+
+    /* 로그아웃. Vercel 무료 요금제의 api 파일 수(12개)를 지키려고 로그인과 한 파일에 둡니다. */
+    if (parseBody(req).action === "logout") {
+      clearSessionCookie(res);
+      return sendJson(res, 200, { ok: true });
+    }
 
     const accessKey = getClientAccessKey(req);
 

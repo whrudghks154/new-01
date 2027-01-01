@@ -1,4 +1,6 @@
 const nodemailer = require("nodemailer");
+const { query } = require("./_lib/db");
+const { attachUpload, checkUpload, releaseUpload, uploadLines } = require("./_lib/uploads");
 
 const MAX_FIELD_LENGTH = 2000;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
@@ -122,6 +124,19 @@ module.exports = async function handler(req, res) {
     }
   });
 
+  let upload = null;
+  try {
+    upload = await checkUpload(body.uploadToken);
+    if (upload) await attachUpload(query, upload, { kind: "inquiry", label: `${inquiry.name} / ${inquiry.phone}`.slice(0, 200) });
+  } catch (error) {
+    if (!error.statusCode) console.error("CONTACT_UPLOAD_ERROR", { message: error.message });
+    return sendJson(res, error.statusCode || 502, {
+      ok: false,
+      code: error.statusCode ? error.code : "UPLOAD_ERROR",
+      message: error.statusCode ? error.message : "첨부 파일을 확인하지 못했습니다."
+    });
+  }
+
   const subject = `[레드빈디자인 문의] ${inquiry.name}님의 상담 요청`;
   const text = [
     "레드빈디자인 홈페이지 문의",
@@ -132,7 +147,8 @@ module.exports = async function handler(req, res) {
     `필요한 서비스: ${inquiry.service}`,
     "",
     "문의 내용",
-    inquiry.message
+    inquiry.message,
+    ...uploadLines(upload)
   ].join("\n");
 
   try {
@@ -150,6 +166,7 @@ module.exports = async function handler(req, res) {
       message: "상담 요청이 전송되었습니다. 확인 후 연락드리겠습니다."
     });
   } catch (error) {
+    if (upload) await releaseUpload(upload).catch((e) => console.error("CONTACT_UPLOAD_RELEASE_ERROR", { message: e.message }));
     console.error("MAIL_SEND_FAILED", {
       code: error.code,
       command: error.command,

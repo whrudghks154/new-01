@@ -1,9 +1,10 @@
 const crypto = require("crypto");
-const { query } = require("./db");
+const { query, withTransaction } = require("./db");
 const { priceOrder } = require("./pricing");
 const { sendJson, parseBody, isLimited } = require("./http");
 const { createTransport, ownerAddress } = require("./mail");
 const { METHODS, methodLabel, isEnabled } = require("./methods");
+const { attachUpload, checkUpload, uploadLines } = require("./uploads");
 const site = require("../../site-config.js");
 
 const LINK_TTL_HOURS = 24;
@@ -82,7 +83,7 @@ const firstError = (f, method) => {
   return null;
 };
 
-const sendMails = async ({ f, order, orderNo, method, paymentUrl, dueAt }) => {
+const sendMails = async ({ f, order, orderNo, method, paymentUrl, dueAt, upload }) => {
   const bank = method === "bank";
   const due = dueAt ? new Date(dueAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" }) : "";
   const items = order.lines.map((x) => `  - ${x.name} / ${x.label} / ${won(x.amount)}${x.spec ? `\n    사양: ${x.spec}` : ""}`);
@@ -98,7 +99,7 @@ const sendMails = async ({ f, order, orderNo, method, paymentUrl, dueAt }) => {
       replyTo: f.email,
       subject: `[주문 ${orderNo}] ${f.companyName} ${order.productName} ${won(order.amount)}`,
       text: [...head, "", "▣ 고객", `  ${f.customerName} / ${f.companyName}`, `  ${f.phone} / ${f.email}`, "", "▣ 요청사항", f.message, "",
-        `참고 링크: ${f.refUrl || "-"}`, `희망 납품일: ${f.deadline || "-"}`, ...(f.needTax ? ["", "▣ 세금계산서 발행 요청", ...taxLines(f), `  공급가액 ${won(Math.round(order.amount / 1.1))} / 부가세 ${won(order.amount - Math.round(order.amount / 1.1))}`] : ["세금계산서: 불필요"])].join("\n")
+        `참고 링크: ${f.refUrl || "-"}`, `희망 납품일: ${f.deadline || "-"}`, ...uploadLines(upload), ...(f.needTax ? ["", "▣ 세금계산서 발행 요청", ...taxLines(f), `  공급가액 ${won(Math.round(order.amount / 1.1))} / 부가세 ${won(order.amount - Math.round(order.amount / 1.1))}`] : ["세금계산서: 불필요"])].join("\n")
     }),
     transporter.sendMail({
       from: `"레드빈디자인" <${process.env.SMTP_USER}>`,
@@ -137,30 +138,44 @@ const createOrder = async (req, res, method) => {
     return sendJson(res, 409, { ok: false, code: "PRICE_CHANGED", amount: order.amount, message: `금액이 달라졌습니다. 화면을 새로고침해 확인해 주세요. (현재 금액 ${won(order.amount)})` });
   }
 
+  let upload;
+  try {
+    upload = await checkUpload(body.uploadToken);
+  } catch (error) {
+    if (!error.statusCode) console.error("ORDER_UPLOAD_ERROR", { message: error.message });
+    return sendJson(res, error.statusCode || 502, { ok: false, code: error.statusCode ? error.code : "UPLOAD_ERROR", message: error.statusCode ? error.message : "첨부 파일을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요." });
+  }
+
   const token = crypto.randomBytes(32).toString("base64url");
   const orderNo = createOrderNo();
   const dueDays = method === "bank" ? Number(site.bank.dueDays) || 0 : 0;
   const dueAt = dueDays > 0 ? new Date(Date.now() + dueDays * 86400000).toISOString() : null;
   const expiresAt = method !== "bank" ? new Date(Date.now() + LINK_TTL_HOURS * 3600000).toISOString() : null;
-  try {
-    await query(
+  const save = async (run) => {
+    const { rows } = await run(
       `insert into payment_requests
          (public_token, company_name, item_name, goods_name, amount, vat_included, memo, expires_at, status,
           order_no, pay_method, customer_name, phone, phone_digits, email, message, ref_url, deadline, need_tax, biz_number, depositor_name, deposit_due_at, items, tax_info)
-       values ($1,$2,$3,$4,$5,true,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23)`,
+       values ($1,$2,$3,$4,$5,true,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23)
+       returning id`,
       [token, f.companyName, `${order.productName} (${order.optionLabel})`.slice(0, 300), order.productName, order.amount,
         `담당자:${f.customerName} / 연락처:${f.phone} / 요청:${f.message.slice(0, 150)}`, expiresAt, method === "bank" ? "awaiting_deposit" : "pending",
         orderNo, method, f.customerName, f.phone, f.phone.replace(/\D/g, ""), f.email, f.message, f.refUrl || null, f.deadline || null,
         f.needTax, f.needTax ? f.bizNumber : null, method === "bank" ? f.depositor : null, dueAt, JSON.stringify(order.lines), f.needTax ? JSON.stringify(f.tax) : null]
     );
+    if (upload) await attachUpload(run, upload, { kind: "order", requestId: rows[0].id });
+  };
+  try {
+    await (upload ? withTransaction((client) => save((sql, params) => client.query(sql, params))) : save(query));
   } catch (error) {
+    if (error.statusCode) return sendJson(res, error.statusCode, { ok: false, code: error.code, message: error.message });
     console.error("ORDER_DB_ERROR", { message: error.message });
     return sendJson(res, 500, { ok: false, code: "DB_ERROR", message: "주문 처리 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요." });
   }
 
   const paymentUrl = method !== "bank" ? `${siteBase(req)}/payment.html?token=${encodeURIComponent(token)}` : null;
   /* 메일이 실패해도 주문은 저장되어 있으므로 계속 진행합니다. */
-  await sendMails({ f, order, orderNo, method, paymentUrl, dueAt }).catch((error) => console.error("ORDER_MAIL_ERROR", { orderNo, message: error.message }));
+  await sendMails({ f, order, orderNo, method, paymentUrl, dueAt, upload }).catch((error) => console.error("ORDER_MAIL_ERROR", { orderNo, message: error.message }));
   return sendJson(res, 200, { ok: true, code: "ORDER_CREATED", orderNo, amount: order.amount, ...(paymentUrl ? { token, paymentUrl } : { depositDueAt: dueAt }) });
 };
 
