@@ -117,6 +117,42 @@ body:has(.rb-flow,.rb-auth) :is(.floating-contact,.rb-kakao){display:none}@media
 /* ===== 상품 상세 ===== */
 .product-image{aspect-ratio:1.25}.detail-image img{aspect-ratio:1.25;width:100%;display:block}.rb-tabs{position:sticky;top:0;z-index:20;display:flex;background:#fff;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.rb-tabs button{flex:1 0 auto;border:0;background:none;padding:18px 16px;font:inherit;font-size:15px;color:#5d5f66;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}.rb-tabs button[aria-current]{color:var(--ink);font-weight:750;border-color:var(--red)}.rb-sec{max-width:980px;margin:0 auto;padding:64px 0 24px}.rb-sec+.rb-sec{border-top:1px solid var(--line)}.rb-sec>h2{font-size:26px;margin:0 0 20px}.rb-sec h3{font-size:18px;margin:38px 0 14px}.rb-lead{max-width:640px;margin-bottom:34px}.rb-lead small{font-size:14px;color:#5d5f66}.rb-lead h2{font-size:40px;line-height:1.25;letter-spacing:-.055em;margin:8px 0 14px}.rb-lead p{font-size:17px;line-height:1.75;color:#45474d}.rb-wide{margin:0}.rb-wide img{width:100%;height:auto;border-radius:6px 6px 60px 6px;display:block}.rb-use ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.rb-use li{background:#fff;padding:20px;font-size:16px;font-weight:650}.rb-pick>div{display:grid;grid-template-columns:190px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}.rb-pick b{font-size:17px}.rb-pick p,.rb-feats p{margin:0;font-size:15px;color:#45474d}.rb-kin>div{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.rb-kin img{width:100%;height:auto;aspect-ratio:1.25;object-fit:cover;border-radius:10px;display:block}.rb-kin span{display:block;margin-top:9px;font-size:14px;font-weight:650}.rb-desc{font-size:16px;margin-bottom:22px}.rb-spec{width:100%;border-collapse:collapse;border-top:1px solid var(--ink);font-size:15px}.rb-spec th,.rb-spec td{padding:15px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.rb-spec th{width:190px;font-weight:650;background:var(--soft)}.rb-feats{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 30px}.rb-list{margin:0;padding-left:19px;list-style:disc;font-size:15px;line-height:1.75;color:#33353a}.rb-list li{margin-bottom:7px}.rb-textlink{display:inline-block;margin-top:18px;font-weight:650;text-decoration:underline;text-underline-offset:4px}.rb-scope{background:var(--soft);padding:14px 18px;font-size:14px;margin:0}.rb-sec .rb-reviews{padding-top:30px}
 @media(max-width:700px){.rb-tabs button{padding:15px 7px;font-size:13px}.rb-sec{padding:44px 0 16px}.rb-lead h2{font-size:29px}.rb-lead p{font-size:16px}.rb-use ul{grid-template-columns:1fr}.rb-use li{padding:15px 16px}.rb-pick>div{grid-template-columns:1fr;gap:4px}.rb-kin>div{grid-template-columns:1fr 1fr;gap:12px}.rb-spec th{width:104px}.rb-spec th,.rb-spec td{padding:12px 10px;font-size:14px}.rb-feats{grid-template-columns:1fr}}
+
+/* 세부 정돈 (2027-01-01): 정렬, 줄바꿈, 간격 */
+body{word-break:keep-all;overflow-wrap:break-word}
+.search-button,.hero-search .search-button,.header-search .search-button{top:0;bottom:0;right:8px;width:40px;padding:0;display:grid;place-items:center;cursor:pointer}
+.search-button .icon{display:block}
+input[type=search]::-webkit-search-cancel-button{display:none}
+#clear-plan{flex:none;border:0;background:none;padding:10px 0;font-size:14px;color:#5d5f66;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#clear-plan:hover{color:var(--red)}
+.contact-aside .button{display:flex}
+.rb-order legend{padding:0}
+.rb-num input{appearance:textfield;-moz-appearance:textfield}
+.rb-num input::-webkit-inner-spin-button,.rb-num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.rb-num button{display:grid;place-items:center;padding:0;line-height:1}
+.rb-added:empty{display:none}
+.detail-info .rb-buybtns+.rb-added:empty+.button{margin-top:10px}
+.rb-pick>div{align-items:baseline}
+.rb-calc .rb-sizes{margin-top:22px}
+.rb-next{display:grid;place-items:center;padding:0 0 3px}
+.nav-scroll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.nav-scroll.at-end{-webkit-mask-image:none;mask-image:none}
+.rb-ctrl .rb-bar{order:1;margin:0 0 0 14px}
+#main>.wrap>.empty:last-child{margin-bottom:70px}
+.footer-bottom{flex-wrap:wrap;gap:4px 20px}
+.rb-category summary{list-style:none;display:flex;align-items:baseline;gap:7px}
+.rb-category summary::-webkit-details-marker{display:none}
+.rb-category summary::before{content:"";flex:none;width:5px;height:5px;border:solid #85878e;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(-45deg);transition:transform .15s}
+.rb-category[open] summary::before{transform:translateY(-3px) rotate(45deg)}
+.rb-category summary b{margin-left:0}
+@media(max-width:1100px){.rb-hero{margin-right:-24px}.rb-hero .hero-search{margin-right:24px}}
+@media(max-width:700px){.rb-hero{margin-right:-18px}}
+@media(max-width:700px){.footer-bottom{display:flex}.nav-all{min-height:44px}.rb-next{width:32px;height:32px}.nv-areas{gap:2px}.nv-areas button{padding:9px 11px}#clear-plan{align-self:flex-start}.header-links{gap:10px}}
+@media(max-width:400px){.logo{width:118px}.header-top{gap:12px 8px}.header-links{gap:9px}.hero-intro .tags{gap:6px}.hero-intro .tag{padding-left:10px;padding-right:10px}}
+.rb-sizes input,.rb-sizes select{height:48px}
+.rb-calc .rb-diagram+p{margin-top:12px}
+body:is([data-page=contact],[data-page=cart],[data-page=order]) .floating-contact{display:none}
+body:is([data-page=contact],[data-page=cart],[data-page=order]) .rb-kakao{bottom:25px}
 </style></head><body data-page="home"><script src="site-config.js"></script><script src="product-content.js"></script><a class="skip-link" href="#main">본문 바로가기</a><div id="site-header"></div><main id="main"></main><div id="site-footer"></div><noscript><p>이 홈페이지는 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 켜 주세요.</p><p>레드빈디자인 · 전화 010-8945-7660 · 이메일 red@redbeandesign.co.kr</p></noscript><script>
 const PREVIEW_ROUTES={'index.html':'home','categories.html':'categories','products.html':'catalog','products/detail/index.html':'detail','contact.html':'contact','portfolio.html':'portfolio','guide.html':'guide','about.html':'about','printing.html':'printing','service.html':'service','payment-guide.html':'payment','cart.html':'cart','order.html':'order','order-done.html':'order-done','login.html':'login','signup.html':'signup','order-lookup.html':'order-lookup','terms.html':'terms','privacy.html':'privacy'};
 function previewURL(path){
@@ -1850,7 +1886,7 @@ function createCatalogViews({reviews,studioLinks,C,$,esc,url,img,params,searchFo
  function header(){
  $('#site-header').innerHTML=`<div class="announcement">작은 명함부터 공간을 채우는 그래픽까지, <span>레드빈의 디자인 분야를 만나보세요.</span></div><header class="site-header"><div class="wrap header-top"><a class="logo" href="${url('index.html')}" aria-label="레드빈디자인 홈"><img src="${img('assets/logo/redbean-logo-red.png')}" alt="REDBEAN DESIGN"></a>${searchForm('header-search',params.get('q')||'')}<div class="header-links"><a class="desktop-only" href="${url('portfolio.html')}">포트폴리오</a><a class="desktop-only" href="${url('guide.html')}">제작 가이드</a><a class="desktop-only" href="${url('service.html')}">가격·주문 안내</a>${typeof RB_SITE_CONFIG!=='undefined'&&RB_SITE_CONFIG.memberReady?`<a href="${url('login.html')}">로그인</a>`:`<a href="${url('order-lookup.html')}">주문 조회</a>`}<a data-cart href="${url('cart.html')}">장바구니</a><a class="red-text" href="${url('contact.html')}">견적 문의 ↗</a></div></div><div class="wrap nv-areas" role="group" aria-label="제작 분야">${[...C.areas].filter(a=>a.id!=='all').map(a=>`<button type="button" data-area="${a.id}" aria-pressed="false">${a.name}</button>`).join('')}<span></span><a href="${url('printing.html')}">인쇄 안내</a><a href="${url('about.html')}">회사소개</a></div><nav class="wrap nav-row" aria-label="주요 메뉴"><button class="nav-all" aria-expanded="false" aria-controls="mega-menu">${icon('menu')} 전체 카테고리</button><span class="nav-separator"></span><div class="nav-scroll"></div><button class="rb-next" aria-label="다음 카테고리">›</button></nav><div id="nv-panel" class="nv-panel" role="region" hidden></div><div id="mega-menu" class="mega" hidden><div class="wrap"><div class="mega-intro"><strong>디자인 ${C.filter({area:"studio"}).length}개 · 인쇄·출력 ${C.products.length-C.filter({area:"studio"}).length}개</strong><a href="${url('categories.html')}">전체 분류 보기 ↗</a></div>${studioLinks()}<div class="mega-grid">${C.groups.map(g=>`${g.id==='cards'?'<h3 style="grid-column:1/-1;margin:0">인쇄·출력</h3>':''}<div><strong><a href="${listURL(g.id)}">${g.name} →</a></strong>${g.children.map(c=>g.area==='studio'?`<a class="rb-direct" href="${listURL(g.id,'&sub='+c.id)}">${esc(c.name)}</a>`:expandItems(g,c)).join('')}</div>`).join('')}</div></div></div></header>`;
  navMenu();const strip=$('.nav-scroll'),next=$('.rb-next');
-const update=()=>{next.style.visibility=strip.scrollWidth>strip.clientWidth+3?'':'hidden';const end=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-3;next.textContent=end?'‹':'›';next.setAttribute('aria-label',end?'처음 카테고리':'다음 카테고리')};
+const update=()=>{next.style.visibility=strip.scrollWidth>strip.clientWidth+3?'':'hidden';const end=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-3;next.textContent=end?'‹':'›';strip.classList.toggle('at-end',end);next.setAttribute('aria-label',end?'처음 카테고리':'다음 카테고리')};
 next.onclick=()=>strip.scrollTo({left:next.textContent==='‹'?0:strip.scrollLeft+strip.clientWidth*.8,behavior:'smooth'});
 strip.addEventListener('scroll',update);window.addEventListener('resize',update);
 const active=strip.querySelector('.active');if(active)strip.scrollLeft=active.offsetLeft-strip.offsetLeft-12;update();
@@ -1958,7 +1994,7 @@ function reviews(){
  return '<section class="section rb-reviews"><div class="section-title"><div><h2>함께한 고객의 이야기</h2><p>크몽에 남겨주신 실제 구매 후기 요약</p></div><a class="more" href="'+kmong+'" target="_blank" rel="noopener">원문 보기 ↗</a></div><div class="rb-cols">'+rows.map(([d,t,b])=>'<article><small>★★★★★</small><h3>'+t+'</h3><p>'+b+'</p><time>'+d+'</time></article>').join('')+'</div></section>'
 }
 function about(){
- $('#main').innerHTML=`<div class="wrap rb-about"><section class="rb-cover"><div><small>REDBEAN DESIGN &nbsp; / &nbsp; SUWON</small><h1>한 권의 책에서<br>행사의 현장까지<span>.</span></h1><p>레드빈디자인은 수원에서 기업과 대학, 공공기관의<br>브랜드와 인쇄물, 행사 공간을 디자인합니다.</p><a href="${url('portfolio.html')}">프로젝트 살펴보기 ↗</a></div><div class="rb-fan">${['poster','package','brochure'].map((f,i)=>'<img style="--i:'+i+'" alt="" src="'+mock(f)+'">').join('')}</div></section>
+ $('#main').innerHTML=`<div class="wrap rb-about"><section class="rb-cover"><div><small>REDBEAN DESIGN &nbsp; / &nbsp; SUWON</small><h1>한 권의 책에서<br>행사의 현장까지<span>.</span></h1><p>레드빈디자인은 수원에서 기업과 대학, 공공기관의 <br>브랜드와 인쇄물, 행사 공간을 디자인합니다.</p><a href="${url('portfolio.html')}">프로젝트 살펴보기 ↗</a></div><div class="rb-fan">${['poster','package','brochure'].map((f,i)=>'<img style="--i:'+i+'" alt="" src="'+mock(f)+'">').join('')}</div></section>
  ${[['01','읽는 순서를 설계합니다','보고서와 책자','원고의 핵심을 목차로 정리하고, 복잡한 수치는 표와 그래프로 풀어냅니다. 표지부터 마지막 페이지까지 같은 기준으로 읽히도록 조판합니다.','report'],['02','브랜드의 기준을 만듭니다','로고와 패키지','브랜드를 처음 만나는 명함부터 손에 쥐는 패키지까지, 크기와 재질이 달라져도 같은 인상을 주도록 색과 글자의 기준을 세웁니다.','stationery'],['03','현장에서 보이는 크기로','행사와 전시','참석자가 입구를 찾고 등록한 뒤 자리에 앉기까지의 동선을 따라 안내물과 배너, 명찰과 자료집을 함께 구성합니다.','keyvisual']].map(([n,h,t,p,f])=>'<section class="rb-spread"><img src="'+mock(f)+'" alt="'+t+'"><div><small>'+n+' / '+t+'</small><h2>'+h+'</h2><p>'+p+'</p></div></section>').join('')}${strengths()}${consult()}</div>`;
  if(typeof IntersectionObserver!=='undefined'){
  const observer=new IntersectionObserver(rows=>rows.forEach(r=>{if(r.isIntersecting){r.target.classList.add('arrived');observer.unobserve(r.target)}}),{threshold:.12});
