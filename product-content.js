@@ -118,7 +118,7 @@ const ART=[
  [/등신대/,'board','standee'],[/피켓/,'board','picket'],[/포맥스|폼보드/,'board','foamex'],
  [/템플릿형|웹·앱 리디자인/,'web','website2'],[/앱·모바일/,'app','app'],[/아이콘/,'app','icons'],[/랜딩/,'web','landing'],[/쇼핑몰/,'web','shopsite'],[/홈페이지/,'web','website'],
  [/상품 상세페이지/,'detail','detailpage2'],[/상세페이지/,'detail','detailpage'],[/인스타/,'sns','instagram'],[/블로그|카페 디자인/,'sns','blog'],[/유튜브/,'sns','youtube'],[/채널아트/,'sns','channel'],[/카드뉴스/,'sns','cardnews'],[/프로모션/,'detail','promo'],[/이메일/,'sns','emailer'],
- [/제안서/,'ppt','ppt'],[/피치덱|IR/,'ppt','pitch'],[/파일변환/,'image','convert'],[/인포그래픽/,'info','infographic'],[/보정/,'image','retouch'],[/벡터/,'image','vector'],[/지도/,'info','mapdesign'],
+ [/제안서/,'ppt','ppt'],[/피치덱|IR/,'ppt','pitch'],[/파일변환/,'image','convert'],[/인포그래픽/,'info','infographic_esg'],[/보정/,'image','retouch'],[/벡터/,'image','vector'],[/지도/,'info','mapdesign'],
  [/캐릭터/,'art','character'],[/일러스트/,'art','illustration'],[/웹툰/,'art','webtoon'],[/마스코트/,'art','mascot'],[/캘리/,'type','calligraphy'],[/타이포/,'type','typography'],[/직인/,'type','seal'],[/손글씨/,'type','lettering'],
  [/키비주얼/,'event','keyvisual'],[/무대/,'event','stage'],[/부스/,'event','booth'],[/간판/,'sign','signboard'],[/행사 기획/,'event','eventset'],
  [/자막/,'video','caption'],[/모션/,'video','motion'],[/영상/,'video','videoedit'],[/구독제/,'etc','subscribe'],[/템플릿/,'etc','templates'],[/바코드/,'info','barcode'],[/유지보수/,'etc','maintain'],[/.*/,'etc','etc']
