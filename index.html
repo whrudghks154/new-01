@@ -2087,7 +2087,7 @@ function contact(){
  $('#main').innerHTML=`<div class="wrap"><div class="page-heading"><div class="eyebrow red-text">LET’S MAKE SOMETHING GOOD.</div><h1>견적 문의</h1><p>선택한 품목을 확인하고 수량과 희망 납품일을 알려주세요. 미정인 항목은 비워두셔도 됩니다.</p></div><div class="contact-layout"><aside class="contact-aside"><h2>레드빈과 바로 연결하기</h2><p>상품을 아직 정하지 못하셨나요?<br>필요한 내용부터 편하게 말씀해 주세요.</p><a href="tel:01089457660"><b>010-8945-7660</b> ↗</a><a href="mailto:red@redbeandesign.co.kr">red@redbeandesign.co.kr ↗</a><a class="button dark" href="https://pf.kakao.com/_IDxinX/chat" target="_blank" rel="noopener">카카오톡 상담 ↗</a><small>경기도 수원시 장안구 정조로1102번길 16-6, 402호</small></aside><form id="inquiry"><div class="form-grid"><label class="field">담당자 이름 *<input name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="이름을 입력해 주세요"></label><label class="field">연락처 *<input name="phone" type="tel" required minlength="8" maxlength="30" autocomplete="tel" placeholder="010-0000-0000"></label><label class="field full">이메일 *<input name="email" type="email" required autocomplete="email" placeholder="회신받을 이메일을 입력해 주세요"></label><label class="field full">필요한 디자인 *<input name="service" required maxlength="120" value="${esc(product)}" placeholder="예: 회사소개서, 행사 홍보물 또는 상담 후 결정"></label><label class="field full">프로젝트 내용 *<textarea name="message" required minlength="10" maxlength="2000" placeholder="제작 목적, 분량·수량, 희망 일정, 참고 사항을 알려주세요. (10자 이상)">${product?esc(`제작 목적: \n${product.split(", ").map(name=>name+" · 규격 및 수량: ").join("\n")}\n${option?"희망 구성: "+option+"\n":""}희망 납품일: \n인쇄 필요 여부: \n추가 요청: `):''}</textarea></label><input name="website" tabindex="-1" autocomplete="off" hidden></div><div style="margin:16px 0">${uploader()}</div><label class="consent"><input type="checkbox" required> <span><a href="${url('privacy.html')}" target="_blank" rel="noopener"><u>개인정보 수집 및 이용</u></a>에 동의합니다. *</span></label><button class="button" type="submit">상담 요청 보내기 ↗</button><p class="form-status" role="status" id="form-status"></p></form></div>${priceBoard(false)}</div>`;
  const files=bindUploader();$('#inquiry').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,b=form.querySelector('button'),status=$('#form-status');
  if(!API_READY){status.textContent='미리보기에서는 문의를 전송하지 않습니다. 실제 상담은 카카오톡 또는 이메일을 이용해 주세요.';return;}
- b.disabled=true;status.textContent='상담 요청을 전송하고 있습니다…';try{const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify((()=>{const b=Object.fromEntries(new FormData(form));if(files.length)b.message+='\n\n첨부 예정 파일: '+files.map(f=>f.name).join(', ');return b})())});const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.message||'문의 전송에 실패했습니다.');status.textContent='상담 요청이 접수되었습니다. 확인 후 연락드리겠습니다.';form.reset();}catch(error){status.textContent=error.message+' 입력 내용은 유지됩니다. 카카오톡 또는 이메일로도 문의하실 수 있습니다.';}finally{b.disabled=false;}});
+ b.disabled=true;status.textContent='상담 요청을 전송하고 있습니다…';try{const uploadToken=await sendFiles(files,t=>status.textContent=t);status.textContent='상담 요청을 전송하고 있습니다…';const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(form)),uploadToken})});const result=await response.json();if(!response.ok||!result.ok){if(/^UPLOAD_(EXPIRED|INCOMPLETE)$/.test(result.code))files.sent=null;throw new Error(result.message||'문의 전송에 실패했습니다.')}status.textContent='상담 요청이 접수되었습니다. 확인 후 연락드리겠습니다.';form.reset();files.clear?.();}catch(error){status.textContent=error.message+' 입력 내용은 유지됩니다. 카카오톡 또는 이메일로도 문의하실 수 있습니다.';}finally{b.disabled=false;}});
 }
 function portfolio(){ $('#main').innerHTML=`<div class="wrap"><div class="page-heading"><div class="eyebrow red-text">SELECTED WORKS</div><h1>함께 만든, 좋은 디자인.</h1><p>브랜드마다 다른 이야기를 가장 잘 어울리는 모습으로 담았습니다.</p></div><form id="portfolio-search" class="header-search" role="search"><input type="search" aria-label="포트폴리오 검색" placeholder="고객명 또는 작업물 검색"><button class="search-button" aria-label="작업물 검색">${icon('search')}</button></form><p class="filter-summary" id="project-count" style="margin-top:20px"></p><div class="portfolio-grid" id="projects"></div>${consult()}</div>`;const render=()=>{const q=$('#portfolio-search input').value.toLowerCase().trim(),rows=PORTFOLIO_DATA.filter(p=>[p.title,p.description,...p.tags].join(' ').toLowerCase().includes(q));$('#project-count').textContent=`총 ${rows.length}개 프로젝트`;$('#projects').innerHTML=rows.length?portfolioCards(rows):'<p>일치하는 작업물이 없습니다. 다른 검색어를 입력해 주세요.</p>';document.querySelector('.project-preview')?.remove();bindProjects();};render();$('#portfolio-search').onsubmit=e=>{e.preventDefault();render();};$('#portfolio-search input').oninput=render; }
 /* ===== 주문 · 회원 =====
@@ -2098,7 +2098,7 @@ function portfolio(){ $('#main').innerHTML=`<div class="wrap"><div class="page-h
    - /api/order-bank     무통장 입금 주문 (서버 사본에 있음)
    - /api/order-lookup   비회원 주문 조회 (서버 사본에 있음)
    - /api/auth/login, /api/auth/signup  회원 (새로 필요)
-   - /api/upload         원고 업로드 주소 발급 (새로 필요)
+   - /api/upload         원고 업로드 주소 발급 (site-config.js의 uploadReady로 켬)
    ※ 결제 금액은 반드시 서버가 상품 ID와 옵션으로 다시 계산해야 합니다. 화면에서 보낸 amount를 믿으면 안 됩니다. */
 const SITE=typeof RB_SITE_CONFIG==='undefined'?{bank:{}}:RB_SITE_CONFIG,API_READY=SITE.orderReady===true,MEMBER_READY=SITE.memberReady===true,UPLOAD_READY=SITE.uploadReady===true,ESCROW_READY=SITE.escrowReady===true,TRANSFER_READY=SITE.transferReady===true,VBANK_READY=SITE.vbankReady===true;
 /* 결제 방법 이름과 안내. 카드·계좌이체·가상계좌는 나이스페이 결제창, bank는 우리 계좌로 직접 입금 */
@@ -2111,7 +2111,7 @@ const previewNote=(t,ready=API_READY)=>ready?'':`<p class="rb-preview">미리보
 async function api(path,body){
  if(!(path.startsWith('/api/auth/')?MEMBER_READY:API_READY))throw new Error('아직 서버와 연결되지 않은 미리보기입니다. 입력한 내용은 전송되거나 저장되지 않았습니다.');
  const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
- const out=await res.json().catch(()=>({}));if(!res.ok||!out.ok)throw new Error(out.message||'처리하지 못했습니다. 잠시 후 다시 시도해 주세요.');return out;
+ const out=await res.json().catch(()=>({}));if(!res.ok||!out.ok)throw Object.assign(new Error(out.message||'처리하지 못했습니다. 잠시 후 다시 시도해 주세요.'),{code:out.code});return out;
 }
 const store={
  get(k,s=localStorage){try{const v=JSON.parse(s.getItem(k));return Array.isArray(v)?v:[]}catch{return []}},
@@ -2148,20 +2148,34 @@ function cart(){
  draw();
 }
 /* 원고 첨부: 파일 형식과 크기를 브라우저에서 먼저 확인합니다. */
-const FILE_OK=['ai','pdf','psd','indd','eps','svg','jpg','jpeg','png','tif','tiff','zip','doc','docx','ppt','pptx','xls','xlsx','hwp','hwpx','txt'],FILE_MB=100,FILE_MAX=10;
-const uploader=()=>!UPLOAD_READY?`<div class="rb-panel" style="margin-top:0"><b>원고와 자료 보내는 방법</b><br>구글 드라이브, 네이버 MYBOX 같은 곳에 올린 뒤 공유 링크를 적어 주세요. 파일은 이메일(<a href="mailto:red@redbeandesign.co.kr"><u>red@redbeandesign.co.kr</u></a>)로 보내셔도 됩니다.</div>`:`<div><label class="rb-drop" id="rb-drop"><b>파일을 끌어 놓거나 눌러서 고르세요</b>AI · PDF · PSD · INDD · JPG · PNG · 오피스 · 한글 · ZIP<input type="file" multiple aria-label="원고 파일 선택" accept="${FILE_OK.map(x=>'.'+x).join(',')}"><small>최대 ${FILE_MAX}개, 파일당 ${FILE_MB}MB</small></label><ul class="rb-files" id="rb-files"></ul><p class="rb-err" id="rb-file-err" role="alert"></p></div>`;
+const UP=SITE.upload||{},FILE_OK=UP.types||[],FILE_MB=UP.fileMB,FILE_TOTAL_MB=UP.totalMB,FILE_MAX=UP.maxFiles;
+const uploader=()=>!UPLOAD_READY?`<div class="rb-panel" style="margin-top:0"><b>원고와 자료 보내는 방법</b><br>구글 드라이브, 네이버 MYBOX 같은 곳에 올린 뒤 공유 링크를 적어 주세요. 파일은 이메일(<a href="mailto:red@redbeandesign.co.kr"><u>red@redbeandesign.co.kr</u></a>)로 보내셔도 됩니다.</div>`:`<div><label class="rb-drop" id="rb-drop"><b>파일을 끌어 놓거나 눌러서 고르세요</b>AI · PDF · PSD · INDD · JPG · PNG · 오피스 · 한글 · ZIP<input type="file" multiple aria-label="원고 파일 선택" accept="${FILE_OK.map(x=>'.'+x).join(',')}"><small>최대 ${FILE_MAX}개, 파일당 ${FILE_MB}MB, 모두 합해 ${FILE_TOTAL_MB}MB</small></label><ul class="rb-files" id="rb-files"></ul><p class="rb-err" id="rb-file-err" role="alert"></p></div>`;
 function bindUploader(){
  if(!UPLOAD_READY)return [];
  const files=[],drop=$('#rb-drop'),input=drop.querySelector('input');
  const draw=()=>{$('#rb-files').innerHTML=files.map((f,i)=>`<li><span>${esc(f.name)}</span><small>${f.size<1048576?Math.max(1,Math.round(f.size/1024))+'KB':(f.size/1048576).toFixed(1)+'MB'}</small><button type="button" data-rm="${i}" aria-label="${esc(f.name)} 빼기">빼기</button></li>`).join('');$('#rb-files').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{files.splice(Number(b.dataset.rm),1);draw()})};
  const add=list=>{const bad=[];for(const f of list){const ext=f.name.split('.').pop().toLowerCase();
-   if(!FILE_OK.includes(ext))bad.push(f.name+': 지원하지 않는 형식입니다.');else if(f.size>FILE_MB*1048576)bad.push(f.name+': '+FILE_MB+'MB를 넘습니다. 파일 링크로 보내 주세요.');else if(files.length>=FILE_MAX)bad.push('파일은 '+FILE_MAX+'개까지 첨부할 수 있습니다.');else if(!files.some(x=>x.name===f.name&&x.size===f.size))files.push(f)}
+   if(!FILE_OK.includes(ext))bad.push(f.name+': 지원하지 않는 형식입니다.');else if(f.size>FILE_MB*1048576)bad.push(f.name+': '+FILE_MB+'MB를 넘습니다. 파일 링크로 보내 주세요.');else if(!f.size)bad.push(f.name+': 빈 파일입니다.');else if(files.reduce((a,x)=>a+x.size,f.size)>FILE_TOTAL_MB*1048576)bad.push('파일을 모두 합해 '+FILE_TOTAL_MB+'MB까지 첨부할 수 있습니다. 나머지는 파일 링크로 보내 주세요.');else if(files.length>=FILE_MAX)bad.push('파일은 '+FILE_MAX+'개까지 첨부할 수 있습니다.');else if(!files.some(x=>x.name===f.name&&x.size===f.size))files.push(f)}
   $('#rb-file-err').textContent=[...new Set(bad)].join(' ');draw()};
  input.onchange=()=>{add(input.files);input.value=''};
  ['dragover','dragenter'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.add('on')}));
  ['dragleave','drop'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.remove('on')}));
  drop.addEventListener('drop',e=>add(e.dataTransfer.files));
+ files.clear=()=>{files.length=0;files.sent=null;draw()};
  return files;
+}
+/* 파일을 비공개 보관함에 바로 올리고, 주문이나 문의에 붙일 표를 돌려줍니다. 같은 파일은 다시 올리지 않습니다. */
+const putFile=(link,type,file,onBytes)=>new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('PUT',link);x.setRequestHeader('Content-Type',type);x.upload.onprogress=e=>onBytes(e.loaded);x.onload=()=>x.status>=200&&x.status<300?ok():no();x.onerror=x.onabort=no;x.send(file)});
+async function sendFiles(files,show){
+ if(!files.length)return undefined;
+ const list=[...files];if(files.sent&&files.sent.list.length===list.length&&list.every((f,i)=>f===files.sent.list[i]))return files.sent.token;
+ const r=await api('/api/upload',{action:'start',files:list.map(f=>({name:f.name,size:f.size}))}),all=list.reduce((a,f)=>a+f.size,0);let before=0;
+ for(const [i,f] of list.entries()){
+  const step=n=>show('파일 올리는 중 '+Math.min(99,Math.floor((before+n)/all*100))+'%');step(0);
+  try{await putFile(r.urls[i],r.type,f,step)}catch{try{await putFile(r.urls[i],r.type,f,step)}catch{throw new Error(f.name+' 파일을 올리지 못했습니다. 다시 누르거나, 파일을 빼고 공유 링크를 적어 주세요.')}}
+  before+=f.size;
+ }
+ files.sent={list,token:r.token};return r.token;
 }
 const field=(label,input,full='')=>`<label class="field ${full}">${label}${input}</label>`;
 const bankTable=()=>`<table class="rb-table"><tbody><tr><th>은행</th><td>${need(RB_BANK.bank,'은행명')}</td></tr><tr><th>계좌번호</th><td>${need(RB_BANK.account,'계좌번호')}</td></tr><tr><th>예금주</th><td>${need(RB_BANK.holder,'예금주')}</td></tr><tr><th>작업 시작</th><td><b>주문 후 입금이 확인되기 전까지는 작업을 시작하지 않습니다.</b></td></tr></tbody></table>`;
@@ -2196,15 +2210,14 @@ function order(){
  form.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';
   const bad=[...form.elements].find(x=>x.willValidate&&!x.checkValidity());if(bad){err.textContent=bad.name==='bizNumber'&&bad.value?'사업자등록번호를 다시 확인해 주세요.':'필수 항목을 확인해 주세요.';bad.focus();bad.reportValidity();return;}
   const d=Object.fromEntries(new FormData(form)),names=rows.map(x=>x.p.displayName);
-  const payload={customerName:d.customerName,phone:d.phone,email:d.email,companyName:d.companyName,message:[d.message,...rows.map(x=>x.it.spec&&x.p.displayName+' 사양: '+x.it.spec),files.length&&'첨부: '+files.map(f=>f.name).join(', ')].filter(Boolean).join('\n'),refUrl:d.refUrl,deadline:d.deadline,pay:d.pay,needTax:d.pay!=='card'&&!!d.needTax,...(d.pay!=='card'&&d.needTax?{bizNumber:d.bizNumber,bizName:d.bizName,bizOwner:d.bizOwner,taxEmail:d.taxEmail,bizAddress:d.bizAddress,bizType:d.bizType,bizItem:d.bizItem,taxMemo:d.taxMemo}:{}),website:d.website,productName:names[0]+(names.length>1?' 외 '+(names.length-1)+'건':''),optionLabel:rows.map(x=>(rows.length>1?x.p.displayName+' ':'')+x.label).join(', '),amount:sum,items:rows.map(x=>({id:x.p.id,n:x.it.n,q:x.it.q,spec:x.it.spec||''}))};
+  const payload={customerName:d.customerName,phone:d.phone,email:d.email,companyName:d.companyName,message:[d.message,...rows.map(x=>x.it.spec&&x.p.displayName+' 사양: '+x.it.spec)].filter(Boolean).join('\n'),refUrl:d.refUrl,deadline:d.deadline,pay:d.pay,needTax:d.pay!=='card'&&!!d.needTax,...(d.pay!=='card'&&d.needTax?{bizNumber:d.bizNumber,bizName:d.bizName,bizOwner:d.bizOwner,taxEmail:d.taxEmail,bizAddress:d.bizAddress,bizType:d.bizType,bizItem:d.bizItem,taxMemo:d.taxMemo}:{}),website:d.website,productName:names[0]+(names.length>1?' 외 '+(names.length-1)+'건':''),optionLabel:rows.map(x=>(rows.length>1?x.p.displayName+' ':'')+x.label).join(', '),amount:sum,items:rows.map(x=>({id:x.p.id,n:x.it.n,q:x.it.q,spec:x.it.spec||''}))};
   if(!API_READY){store.set('rb_done',[{pay:d.pay,names:payload.productName,option:payload.optionLabel,sum,depositor:d.depositor||'',tax:payload.needTax?d.taxEmail:''}],sessionStorage);location.href=url('order-done.html');return;}
   btn.disabled=true;
   try{
-   /* [연결 지점] 원고 업로드: /api/upload에서 받은 주소로 files를 올린 뒤 payload.files에 저장 위치를 넣습니다. */
-   if(files.length)throw new Error('파일 업로드 연결이 아직 완료되지 않았습니다. 파일 링크를 이용해 주세요.');
+   payload.uploadToken=await sendFiles(files,t=>err.textContent=t);err.textContent='';
    if(d.pay!=='bank'){const r=await api('/api/order-pay',payload);store.set('rb_done',[{pay:d.pay,names:payload.productName,option:payload.optionLabel,sum,no:r.orderNo,link:r.paymentUrl,cart:!direct}],sessionStorage);location.href=r.paymentUrl;}
    else{const r=await api('/api/order-bank',{...payload,depositor:d.depositor});if(!direct)store.set('rb_cart',[]);store.set('rb_done',[{pay:'bank',names:payload.productName,option:payload.optionLabel,sum,depositor:d.depositor,tax:payload.needTax?d.taxEmail:'',no:r.orderNo}],sessionStorage);location.href=url('order-done.html');}
-  }catch(x){err.textContent=x.message;btn.disabled=false;}
+  }catch(x){if(/^UPLOAD_(EXPIRED|INCOMPLETE)$/.test(x.code))files.sent=null;err.textContent=x.message;btn.disabled=false;}
  });
 }
 const STATES=['주문 접수','결제 확인','원고 확인','디자인 작업','시안 확인·수정','납품 완료'];

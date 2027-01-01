@@ -28,6 +28,12 @@
       "permanent": false
     }
   ],
+  "crons": [
+    {
+      "path": "/api/upload",
+      "schedule": "0 18 * * *"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

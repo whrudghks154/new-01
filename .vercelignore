@@ -1,6 +1,7 @@
 *.md
 db
 tools
+tests
 .env*
 node_modules
 *.log

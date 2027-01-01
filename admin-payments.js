@@ -229,16 +229,78 @@
   });
 
   logoutButton.addEventListener("click", async () => {
-    await fetch("/api/admin-logout", {
+    await fetch("/api/admin-login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json"
       },
-      body: JSON.stringify({})
+      body: JSON.stringify({ action: "logout" })
     });
     window.location.href = "/admin-login.html";
   });
 
+  /* 고객 원고 파일. R2 환경변수를 넣기 전에는 칸이 보이지 않습니다. */
+  const uploadsPanel = document.querySelector("#uploads-panel");
+  const uploadsMessage = document.querySelector("#uploads-message");
+  const uploadsBody = document.querySelector("#uploads-body");
+  const fileSize = (bytes) => (bytes < 1048576 ? `${Math.max(1, Math.round(bytes / 1024))}KB` : `${(bytes / 1048576).toFixed(1)}MB`);
+
+  const callUploads = async (payload) => {
+    const response = await fetch("/api/upload", payload
+      ? { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) }
+      : { headers: { Accept: "application/json" } });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.ok) throw new Error(result.message || "파일을 처리하지 못했습니다.");
+    return result;
+  };
+
+  const actionButton = (label, run) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      try { await run(); } catch (error) { setMessage(uploadsMessage, error.message, true); }
+      button.disabled = false;
+    });
+    return button;
+  };
+
+  const loadUploads = async (notice) => {
+    try {
+      const data = await callUploads();
+      if (!data.ready) return;
+      uploadsPanel.hidden = false;
+      const k = data.keep;
+      setMessage(uploadsMessage, `${notice ? `${notice} ` : ""}보관함 ${(data.usedBytes / 1e9).toFixed(2)}GB / ${data.totalBytes / 1e9}GB 사용 중. 납품 완료나 취소 ${k.finishedDays}일 뒤, 늦어도 ${k.orderDays}일(문의는 ${k.inquiryDays}일) 뒤 자동으로 삭제됩니다.`, false);
+      uploadsBody.textContent = "";
+      data.batches.forEach((batch) => {
+        const row = document.createElement("tr");
+        [batch.order_no || "문의", batch.company_name || batch.label || "-"].forEach((value) => { row.insertCell().textContent = value; });
+        const files = row.insertCell();
+        batch.files.forEach((file) => {
+          const line = document.createElement("div");
+          line.appendChild(actionButton(`${file.name} (${fileSize(file.size)})`, async () => {
+            const { url } = await callUploads({ action: "download", id: file.id });
+            window.location.href = url;
+          }));
+          files.appendChild(line);
+        });
+        row.insertCell().textContent = formatDate(batch.attached_at);
+        row.insertCell().appendChild(actionButton("삭제", async () => {
+          if (!window.confirm(`${batch.order_no || batch.label || "문의"}\n파일 ${batch.files.length}개를 지울까요? 되돌릴 수 없습니다.`)) return;
+          const { message } = await callUploads({ action: "delete", id: batch.id });
+          await loadUploads(message);
+        }));
+        uploadsBody.appendChild(row);
+      });
+    } catch (error) {
+      uploadsPanel.hidden = false;
+      setMessage(uploadsMessage, error.message, true);
+    }
+  };
+
   loadRequests();
+  loadUploads();
 })();
