@@ -1,0 +1,58 @@
+# 상품 이미지에 쓴 사진 출처
+
+모두 CC0 또는 퍼블릭 도메인 사진입니다. PD12M 사진은 `https://pd12m.s3.us-west-2.amazonaws.com/images/<번호>.jpeg` 에서 볼 수 있습니다.
+
+- PD12M 470c9c6b-1fbf-5ffb-a9ee-1cd79f34cccc
+- PD12M 68bb61a2-5f97-5848-9cc5-e462ba993bd5
+- PD12M 30d9340f-8afa-55be-93d7-9ebd81e9692e
+- PD12M 05f56c03-9d37-5a96-913a-a2fb195cbc9d
+- PD12M 9d132852-411d-5375-8e9e-f0b6589e3077
+- PD12M 90cf30d6-e261-5f35-984f-438173fd6b79
+- PD12M 240983fa-6a6a-5d7d-b99a-d10d2cd83f04
+- PD12M dadecdfa-9924-5fe8-adf4-777e5d524f1f
+- PD12M 8593bb20-14d2-5717-ad29-42c93168f935
+- PD12M 20149128-45f8-561e-a6cc-bbb8574da742
+- PD12M e0ddaec1-e112-5492-b8b7-9007229988fb
+- PD12M 13a045ce-4ae0-5fc1-83f3-b8fdf97ead4b
+- 위키미디어 공용: File:Concert crowd (Unsplash).jpg
+- PD12M 6a09ef8a-21a5-5cb7-84ac-a0a5f8b817bf
+- PD12M 01e24d4c-8557-54fc-8a30-f82bcd459850
+- PD12M 29a264e2-1e01-5f37-8ed7-611cd8e056fb
+- PD12M 75db5593-f748-51b5-bcc6-81a40bcf8e0f
+- PD12M 3a119938-09a4-5f8a-b87e-a7cc3cd68fea
+- PD12M 076df7f9-c5ad-5cc9-b06c-4c41ce0129aa
+- PD12M 272abe12-b808-572b-b081-d0d8b4a8c5aa
+- PD12M 9ab0f4c1-bcb3-54c2-8975-cd5f742f8919
+- PD12M 39a42b21-1a33-5b08-a530-4c38e220ae65
+- PD12M 6b437db1-8246-5271-8211-6953b8f139c4
+- PD12M 7ccd9b38-938f-50e3-b391-302ba5fa9626
+- PD12M ba6d29ee-db0f-5476-a62f-314f4e3da497
+- 위키미디어 공용: File:Cloudy mountain scenery (Unsplash).jpg
+- PD12M 64cdbf9e-f214-5bb6-8b6c-72b4ba0ee770
+- PD12M b9cb063a-a296-58a0-b7a7-4fbfdfe88f4c
+- PD12M 8329439a-d022-51db-acbc-99eb372928b4
+- 위키미디어 공용: File:Man at a laptop in an office (Unsplash).jpg
+- 위키미디어 공용: File:Working in open office space (Unsplash).jpg
+- PD12M 0e9b4cbb-2bf3-5bd5-87e3-0e1cc0b7767e
+- PD12M 729a917f-26e4-53d6-a27d-75fb3dd91b56
+- PD12M 451a022c-4c81-51bb-9cc8-157f9110494b
+- PD12M 27a8409b-2b50-55dd-aeef-c798b6cdbf04
+- PD12M 4e1a6835-aac9-50b8-abd7-b4d494c3e040
+- PD12M 1d37d707-c0d1-52b7-9e24-b52dfbfa129c
+- PD12M e1fabc6c-4c23-54e5-b91e-80290934b437
+- PD12M c536d884-e5b5-5470-9d8e-c404260dd810
+- PD12M 49a04fbb-0587-5e51-8ec7-e5a06fde8566
+- PD12M dc0160c4-8dc3-59b1-8361-104eeb404cad
+- PD12M 2dd548a9-e791-5836-899a-58f07bb04b1b
+- PD12M 86fc9a15-5e98-59da-ab55-48744690f814
+- PD12M e3df1dbf-cdd1-5f94-82e3-34b509ead619
+- PD12M e1c52abc-f970-540e-8c1c-45d515598d15
+- PD12M 9747a9fd-299d-5949-858e-f93558b7c552
+- PD12M a77768e2-6d47-50a8-806b-5f304d6feed9
+- PD12M 9499d86b-bf67-537e-9482-dfdbaeeed264
+- PD12M 5819d354-293d-522c-b1d5-029460a421bc
+- PD12M 63423ec0-8a40-5d88-83e1-708408784710
+- PD12M 9ca1a888-d6e3-53a5-8bda-770de318daa7
+- PD12M 104bc95f-beab-5e5b-a2c0-95fd9a3c14f6
+- PD12M c4af78b5-ed5a-5783-a8ae-0a4994f2fe55
+- PD12M 2341c018-b950-58ef-b4ba-64c954428ca2
