@@ -1970,8 +1970,9 @@ const icons={search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
 const icon=n=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[n]}</svg>`;
 const listURL=(category='all',extra='')=>url(`products.html?category=${category}${extra}`);
 const detailURL=p=>url(`products/detail/index.html?id=${p.id}`);
-const img=p=>PREVIEW_ASSETS[p]||(/^assets\/(products-web|mockups)\//.test(String(p))?p:'');
-const mock=n=>'assets/mockups/'+n+'.webp';
+const IMG_VER=window.RB_CONTENT?RB_CONTENT.IMG_VER:'';
+const img=p=>{const src=PREVIEW_ASSETS[p]||(/^assets\/(products-web|mockups)\//.test(String(p))?p:'');return src&&src.startsWith('assets/')?src+IMG_VER:src};
+const mock=n=>'assets/mockups/'+n+'.webp'+IMG_VER;
 const GROUP_ART={brand:'logo',custom:'brochure',pack:'package',web:'website',sns:'instagram',ppt:'ppt',art:'character',type:'calligraphy',event:'keyvisual',video:'videoedit',election:'election_poster',other:'templates'};
 const categoryName=id=>C.groups.find(g=>g.id===id)?.name||'전체 상품';
 function searchForm(cls,value=''){return `<form class="${cls}" action="${url('products.html')}" role="search"><input type="hidden" name="view" value="catalog"><input name="q" type="search" aria-label="상품 검색" placeholder="어떤 디자인을 찾고 계신가요?" value="${esc(value)}"><button class="search-button" aria-label="검색">${icon('search')}</button></form>`;}
